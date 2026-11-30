@@ -11,7 +11,7 @@ const getPendingJokes = httpsCallable(functions, "getPendingCommunityJokes");
 const reviewJoke = httpsCallable(functions, "reviewCommunityJoke");
 
 const deleteJoke = httpsCallable(functions, "deleteCommunityJoke");
-
+const rejectJoke = httpsCallable(functions, "rejectCommunityJoke");
 const publishQuestion = httpsCallable(functions, "publishCommunityQuestion");
 
 const getActiveQuestion = httpsCallable(
@@ -352,6 +352,19 @@ async function loadCommunityJokes() {
       deleteButton.className = "community-joke-delete";
       deleteButton.textContent = "🗑️ حذف";
 
+      // سبب رفض النكتة
+      const rejectionReason = document.createElement("textarea");
+      rejectionReason.className = "community-joke-rejection-reason";
+      rejectionReason.placeholder = "اكتب سبب الرفض الذي سيظهر لصاحب النكتة...";
+      rejectionReason.maxLength = 300;
+      rejectionReason.rows = 2;
+
+      // زر رفض النكتة
+      const rejectButton = document.createElement("button");
+      rejectButton.type = "button";
+      rejectButton.className = "community-joke-reject";
+      rejectButton.textContent = "❌ رفض النكتة";
+
       // الموافقة على نشر النكتة
       approveButton.addEventListener("click", async () => {
         if (!confirm("هل تريد نشر هذه النكتة؟")) return;
@@ -365,6 +378,37 @@ async function loadCommunityJokes() {
         } catch (error) {
           console.error(error);
           alert(error.message || "تعذرت الموافقة على النكتة.");
+          setButtonsDisabled(false);
+        }
+      });
+
+      // رفض النكتة مع حفظ السبب
+      rejectButton.addEventListener("click", async () => {
+        const reason = rejectionReason.value.trim();
+
+        if (reason.length < 5) {
+          alert("اكتب سبب الرفض، ويجب ألا يقل عن 5 أحرف.");
+          rejectionReason.focus();
+          return;
+        }
+
+        if (!confirm("هل تريد رفض النكتة وإرسال سبب الرفض لصاحبها؟")) {
+          return;
+        }
+
+        setButtonsDisabled(true);
+
+        try {
+          await rejectJoke({
+            jokeId: joke.id,
+            reason,
+          });
+
+          card.remove();
+          updateCount();
+        } catch (error) {
+          console.error("[Reject Community Joke]", error);
+          alert(error.message || "تعذر رفض النكتة.");
           setButtonsDisabled(false);
         }
       });
@@ -427,10 +471,18 @@ async function loadCommunityJokes() {
         approveButton.disabled = disabled;
         questionButton.disabled = disabled;
         deleteButton.disabled = disabled;
+        rejectButton.disabled = disabled;
+        rejectionReason.disabled = disabled;
         questionInput.disabled = disabled;
       }
 
-      actions.append(approveButton, questionButton, deleteButton);
+      actions.append(
+        approveButton,
+        questionButton,
+        rejectionReason,
+        rejectButton,
+        deleteButton,
+      );
 
       card.append(jokeText, meta, questionInput, actions);
 

@@ -372,11 +372,55 @@ function createJokeCard(joke) {
   card.dataset.jokeId = joke.id;
 
   // بيانات الكاتب
-  const meta = document.createElement("div");
-  meta.className = "community-joke-meta";
-  meta.textContent = `👤 ${joke.authorName || "مجهول"} · 📅 ${
-    joke.createdAt ? formatDate(joke.createdAt) : ""
-  }`;
+// بيانات الكاتب وصورته الشخصية
+const meta = document.createElement("div");
+meta.className = "community-joke-meta";
+
+const avatar = document.createElement("img");
+avatar.className = "community-joke-avatar";
+avatar.alt = "";
+
+const fallbackAvatar = document.createElement("span");
+fallbackAvatar.className = "community-joke-avatar-fallback";
+const presetEmojis = {
+  "avatar-01": "😎",
+  "avatar-02": "🤠",
+  "avatar-03": "🤓",
+  "avatar-04": "🥸",
+  "avatar-05": "😜",
+  "avatar-06": "🤖",
+  "avatar-07": "👽",
+  "avatar-08": "🦊",
+  "avatar-09": "🐵",
+  "avatar-10": "🐼",
+  "avatar-11": "🦁",
+  "avatar-12": "🐸",
+};
+
+fallbackAvatar.textContent =
+  presetEmojis[joke.authorPresetId] || "👤";
+
+if (joke.authorAvatarUrl) {
+  avatar.src = joke.authorAvatarUrl;
+
+  avatar.onerror = () => {
+    avatar.replaceWith(fallbackAvatar);
+  };
+
+  meta.appendChild(avatar);
+} else {
+  meta.appendChild(fallbackAvatar);
+}
+
+const authorName = document.createElement("strong");
+authorName.textContent = joke.authorName || "مجهول";
+
+const date = document.createElement("span");
+date.textContent = joke.createdAt
+  ? `📅 ${formatDate(joke.createdAt)}`
+  : "";
+
+meta.append(authorName, date);
 
   // نص النكتة
   const text = document.createElement("p");

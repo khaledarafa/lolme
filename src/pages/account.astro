@@ -1,19 +1,151 @@
+
 ---
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="حسابي" description="إدارة حسابك في LOLME">
-  <section class="account-card">
-    <h2>👤 حسابي في LOLME</h2>
-    <p id="account-status">جاري التحقق من تسجيل الدخول...</p>
+<Layout title="حسابي" description="إدارة هويتك وحسابك في LOLME">
+  <section class="account-page" dir="rtl">
+    <header class="account-heading">
+      <h1>👤 حسابي في LOLME</h1>
+      <p>إدارة هويتك ومشاركاتك وحسابك</p>
+    </header>
+
+    <p id="account-status" class="account-status">
+      جاري التحقق من تسجيل الدخول...
+    </p>
 
     <div id="account-details" hidden>
-      <div class="account-info">
+      <!-- الهوية الشخصية -->
+      <section class="identity-card">
+        <div class="identity-heading">
+          <div>
+            <span class="section-eyebrow">LOLME ID</span>
+            <h2>هويتي الشخصية</h2>
+            <p>اختار الشخصية اللي تمثلك في مجتمع LOLME</p>
+          </div>
+          <span class="identity-symbol">🎮</span>
+        </div>
+
+        <div class="identity-preview">
+          <div class="avatar-frame">
+            <img id="profile-avatar" alt="الصورة الشخصية" hidden />
+            <span id="avatar-placeholder">😎</span>
+          </div>
+
+          <div class="identity-user">
+            <h3 id="profile-preview-name">عضو LOLME</h3>
+            <p id="profile-preview-email"></p>
+            <span class="member-label">عضو في مجتمع LOLME</span>
+          </div>
+        </div>
+
+        <div class="identity-form">
+          <label for="profile-display-name">اسم الظهور في مجتمع LOLME</label>
+          <input
+            id="profile-display-name"
+            type="text"
+            maxlength="35"
+            placeholder="اكتب اسمًا مستعارًا يظهر للزوار"
+          />
+
+          <label for="profile-bio">نبذة عنك (اختياري)</label>
+          <textarea
+            id="profile-bio"
+            maxlength="160"
+            rows="3"
+            placeholder="اكتب شيئًا بسيطًا عن نفسك..."
+          ></textarea>
+        </div>
+
+        <div class="avatar-options">
+          <h3>اختر صورتك</h3>
+          <p>تقدر تختار أفاتار أو تستخدم صورتك الشخصية.</p>
+
+          <div class="avatar-source-buttons">
+            <button type="button" id="use-google-avatar" class="avatar-source">
+              صورة Google
+            </button>
+            <button type="button" id="upload-avatar-button" class="avatar-source">
+              رفع صورة
+            </button>
+          </div>
+
+          <input
+            id="avatar-file-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+          />
+<label class="public-avatar-option">
+  <input
+    id="show-avatar-publicly"
+    type="checkbox"
+  />
+  <span>السماح بعرض صورتي الشخصية للزوار</span>
+</label>
+
+<p class="avatar-note">
+  لو لم تفعل هذا الاختيار، لن تظهر صورتك في مشاركاتك العامة.
+</p>
+          <h4>شخصيات LOLME</h4>
+          <div id="avatar-presets" class="avatar-grid">
+            <button type="button" class="preset-avatar selected" data-avatar="avatar-01" aria-label="الشخصية الأولى">😎</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-02" aria-label="الشخصية الثانية">🤠</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-03" aria-label="الشخصية الثالثة">🤓</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-04" aria-label="الشخصية الرابعة">🥸</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-05" aria-label="الشخصية الخامسة">😜</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-06" aria-label="الشخصية السادسة">🤖</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-07" aria-label="الشخصية السابعة">👽</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-08" aria-label="الشخصية الثامنة">🦊</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-09" aria-label="الشخصية التاسعة">🐵</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-10" aria-label="الشخصية العاشرة">🐼</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-11" aria-label="الشخصية الحادية عشرة">🦁</button>
+            <button type="button" class="preset-avatar" data-avatar="avatar-12" aria-label="الشخصية الثانية عشرة">🐸</button>
+          </div>
+          <p class="avatar-note">
+            الشخصيات المعروضة حاليًا رموز مؤقتة. سنستبدلها برسومات 3D أصلية في المرحلة التالية.
+          </p>
+        </div>
+
+        <button id="save-profile-button" class="save-profile-button" type="button">
+          حفظ الهوية الشخصية
+        </button>
+        <p id="profile-message" class="profile-message" aria-live="polite"></p>
+      </section>
+
+      <!-- مجتمع LOLME -->
+
+<!-- مشاركاتي -->
+<section class="account-section my-jokes-section">
+  <div class="my-jokes-heading">
+    <div>
+      <h3>🤣 مشاركاتي</h3>
+      <p>تابع النكات اللي شاركت بيها وحالة مراجعتها.</p>
+    </div>
+    <button id="refresh-my-jokes" type="button">تحديث ↻</button>
+  </div>
+
+  <p id="my-jokes-count" class="my-jokes-count">جاري تحميل مشاركاتك...</p>
+
+  <div id="my-jokes-list" class="my-jokes-list" aria-live="polite"></div>
+
+<nav id="my-jokes-pagination" class="my-jokes-pagination" aria-label="صفحات المشاركات" hidden>
+  <button id="my-jokes-prev" type="button">السابق</button>
+  <div id="my-jokes-page-numbers" class="my-jokes-page-numbers"></div>
+  <button id="my-jokes-next" type="button">التالي</button>
+</nav>
+</section>
+
+
+      <!-- بيانات الحساب -->
+      <section class="account-section account-info">
+        <h3>معلومات الحساب</h3>
         <p>البريد الإلكتروني: <strong id="account-email"></strong></p>
         <p>طريقة الدخول: <strong id="account-provider"></strong></p>
-      </div>
+      </section>
 
-      <div class="advertiser-section">
+      <!-- مساحة المعلنين الحالية -->
+      <section class="advertiser-section">
         <div class="advertiser-icon">📢</div>
         <div class="advertiser-content">
           <h3>مساحة المعلنين</h3>
@@ -26,38 +158,313 @@ import Layout from "../layouts/Layout.astro";
             <span>←</span>
           </a>
         </div>
-      </div>
+      </section>
 
-      <button id="logout-button" type="button">تسجيل الخروج</button>
+      <button id="logout-button" class="logout-button" type="button">
+        تسجيل الخروج
+      </button>
     </div>
   </section>
 
   <script type="module" src="/js/account.js"></script>
 
-  <style>
-    .account-card {
-      max-width: 540px;
-      margin: 24px auto;
-      padding: 26px;
-      border: 1px solid #374151;
-      border-radius: 18px;
+  <!-- <style>
+    .account-page {
+      max-width: 650px;
+      margin: 25px auto;
+      padding: 0 16px 30px;
+      color: #f9fafb;
+      box-sizing: border-box;
+    }
+
+    .account-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .account-heading h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    .account-heading p,
+    .identity-heading p {
+      color: #94a3b8;
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .account-status {
+      text-align: center;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .identity-card,
+    .account-section,
+    .advertiser-section {
+      padding: 22px;
+      margin-bottom: 20px;
       background: #17212f;
-      color: #fff;
+      border: 1px solid #374151;
+      border-radius: 17px;
+      box-sizing: border-box;
+    }
+
+    .identity-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-eyebrow {
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .identity-heading h2 {
+      margin: 5px 0;
+      font-size: 1.35rem;
+    }
+
+    .identity-symbol {
+      font-size: 34px;
+    }
+
+    .identity-preview {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+      padding: 16px;
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 13px;
+    }
+
+    .avatar-frame {
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 3px solid #38bdf8;
+      background: linear-gradient(145deg, #334155, #0f172a);
+      font-size: 42px;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .identity-user h3 {
+      margin: 0 0 5px;
+      font-size: 1.1rem;
+    }
+
+    .identity-user p {
+      margin: 0 0 7px;
+      color: #94a3b8;
+      font-size: 13px;
       overflow-wrap: anywhere;
     }
 
-    .account-info {
-      margin-bottom: 24px;
+    .member-label {
+      color: #38bdf8;
+      font-size: 12px;
+    }
+
+    .identity-form {
+      display: grid;
+      gap: 9px;
+    }
+
+    .identity-form label,
+    .avatar-options h3,
+    .avatar-options h4 {
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    .identity-form input,
+    .identity-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid #475569;
+      border-radius: 9px;
+      background: #111827;
+      color: white;
+      font: inherit;
+      outline: none;
+    }
+
+    .identity-form input:focus,
+    .identity-form textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    .identity-form textarea {
+      resize: vertical;
+    }
+
+    .avatar-options {
+      margin-top: 12px;
+    }
+
+    .avatar-options h3 {
+      margin-bottom: 5px;
+    }
+
+    .avatar-options > p {
+      color: #94a3b8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .avatar-source-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0 22px;
+    }
+
+    .avatar-source {
+      padding: 10px 15px;
+      color: #38bdf8;
+      background: #172b40;
+      border: 1px solid #2563eb;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .avatar-options h4 {
+      margin: 0 0 12px;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .preset-avatar {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      border: 2px solid #475569;
+      border-radius: 13px;
+      background: #273449;
+      font-size: clamp(24px, 5vw, 34px);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .preset-avatar:hover {
+      transform: translateY(-3px);
+      border-color: #38bdf8;
+    }
+
+    .preset-avatar.selected {
+      border-color: #38bdf8;
+      background: #164e63;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+    }
+
+    .avatar-note {
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .save-profile-button,
+    .logout-button {
+      width: 100%;
+      padding: 13px 18px;
+      margin-top: 20px;
+      border: 0;
+      border-radius: 9px;
+      background: #16c765;
+      color: #06140b;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .save-profile-button:disabled,
+    .logout-button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .profile-message {
+      min-height: 22px;
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .account-section h3 {
+      margin-top: 0;
+    }
+
+    .account-info p {
+      color: #cbd5e1;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .account-info strong {
+      color: white;
+    }
+
+    .community-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-icon {
+      font-size: 30px;
+    }
+
+    .section-content {
+      flex: 1;
+    }
+
+    .section-content h3 {
+      margin: 0 0 5px;
+    }
+
+    .section-content p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .coming-soon {
+      color: #fbbf24;
+      font-size: 12px;
+      white-space: nowrap;
     }
 
     .advertiser-section {
       display: flex;
       gap: 16px;
       align-items: flex-start;
-      padding: 20px;
-      margin: 24px 0;
-      border: 1px solid rgba(22, 199, 101, 0.3);
-      border-radius: 14px;
+      border-color: rgba(22, 199, 101, 0.3);
       background: rgba(22, 199, 101, 0.07);
     }
 
@@ -103,26 +510,24 @@ import Layout from "../layouts/Layout.astro";
       transform: translateY(-2px);
     }
 
-    .account-card button {
-      padding: 12px 20px;
-      border: 0;
-      border-radius: 9px;
-      background: #16c765;
-      color: #06140b;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     @media (max-width: 480px) {
-      .account-card {
-        margin: 16px;
-        padding: 20px;
+      .identity-card,
+      .account-section,
+      .advertiser-section {
+        padding: 16px;
+      }
+
+      .avatar-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
 
       .advertiser-section {
-        padding: 15px;
+        gap: 10px;
+      }
+
+      .identity-preview {
+        padding: 12px;
       }
     }
-  </style>
+  </style> -->
 </Layout>

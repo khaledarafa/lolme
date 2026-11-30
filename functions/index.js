@@ -1514,6 +1514,7 @@ exports.getPendingCommunityJokes = onCall(
         id: doc.id,
         text: data.text || "",
         authorName: data.authorName || "مجهول",
+        uid: data.uid || null,
         createdAt: data.createdAt?.toMillis?.() || null,
       };
     });
@@ -1569,6 +1570,114 @@ exports.reviewCommunityJoke = onCall(
     });
 
     return { success: true };
+  },
+);
+
+// رفض النكتة مع حفظ سبب الرفض - للأدمن فقط
+exports.rejectCommunityJoke = onCall(
+  {
+    cors: ["http://localhost:4321", "https://lolme.cc", "https://www.lolme.cc"],
+  },
+  async (request) => {
+    if (!request.auth) {
+      throw new HttpsError("unauthenticated", "يجب تسجيل الدخول.");
+    }
+
+    if (request.auth.token.admin !== true) {
+      throw new HttpsError("permission-denied", "هذه العملية للأدمن فقط.");
+    }
+
+    const jokeId = request.data?.jokeId;
+    const reason =
+      typeof request.data?.reason === "string"
+        ? request.data.reason.trim()
+        : "";
+
+    if (
+      typeof jokeId !== "string" ||
+      !/^[a-zA-Z0-9_-]{1,150}$/.test(jokeId)
+    ) {
+      throw new HttpsError("invalid-argument", "رقم النكتة غير صحيح.");
+    }
+
+    if (reason.length < 5 || reason.length > 300) {
+      throw new HttpsError(
+        "invalid-argument",
+        "سبب الرفض يجب أن يكون بين 5 و300 حرف.",
+      );
+    }
+
+    const jokeRef = db.collection("communityJokes").doc(jokeId);
+
+    await db.runTransaction(async (transaction) => {
+      const snap = await transaction.get(jokeRef);
+
+      if (!snap.exists) {
+        throw new HttpsError("not-found", "النكتة غير موجودة.");
+      }
+
+      if (snap.data().status !== "pending") {
+        throw new HttpsError(
+          "failed-precondition",
+          "النكتة لم تعد معلقة للمراجعة.",
+        );
+      }
+
+      transaction.update(jokeRef, {
+        status: "rejected",
+        rejectionReason: reason,
+        reviewedAt: FieldValue.serverTimestamp(),
+        reviewedBy: request.auth.uid,
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+    });
+
+    return { success: true };
+  },
+);
+
+// جلب مشاركات العضو نفسه فقط
+exports.getMyCommunityJokes = onCall(
+  {
+    cors: ["http://localhost:4321", "https://lolme.cc", "https://www.lolme.cc"],
+  },
+  async (request) => {
+    if (!request.auth) {
+      throw new HttpsError(
+        "unauthenticated",
+        "يجب تجهيز هوية المستخدم أولاً.",
+      );
+    }
+
+    const uid = request.auth.uid;
+
+    const snapshot = await db
+      .collection("communityJokes")
+      .where("uid", "==", uid)
+      .limit(100)
+      .get();
+
+    const jokes = snapshot.docs.map((doc) => {
+      const data = doc.data();
+
+      return {
+        id: doc.id,
+        text: data.text || "",
+        status: data.status || "pending",
+        rejectionReason:
+          data.status === "rejected"
+            ? data.rejectionReason || ""
+            : "",
+        createdAt: data.createdAt?.toMillis?.() || null,
+        reviewedAt: data.reviewedAt?.toMillis?.() || null,
+      };
+    });
+
+    jokes.sort(
+      (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
+    );
+
+    return { jokes };
   },
 );
 
@@ -2249,13 +2358,44 @@ exports.getPublishedCommunityJokes = onCall(
       .limit(50)
       .get();
 
+    const uids = [
+      ...new Set(
+        snapshot.docs
+          .map((doc) => doc.data().uid)
+          .filter((uid) => typeof uid === "string" && uid.trim()),
+      ),
+    ];
+
+    const profileRefs = uids.map((uid) =>
+      db.collection("memberProfiles").doc(uid),
+    );
+
+    const profileSnapshots = profileRefs.length
+      ? await db.getAll(...profileRefs)
+      : [];
+
+    const profiles = new Map(
+      profileSnapshots.map((doc) => [doc.id, doc.exists ? doc.data() : null]),
+    );
+
     const jokes = snapshot.docs.map((doc) => {
       const data = doc.data();
+      const profile = data.uid ? profiles.get(data.uid) : null;
 
       return {
         id: doc.id,
         text: data.text || "",
-        authorName: data.authorName || "مجهول",
+        uid: data.uid || null,
+        authorName: profile?.publicName || data.authorName || "عضو LOLME",
+
+        authorAvatarUrl:
+          profile?.showAvatarPublicly === true &&
+          ["upload", "google"].includes(profile?.avatarType)
+            ? profile?.avatarUrl || null
+            : null,
+
+        authorAvatarType: profile?.avatarType || "preset",
+        authorPresetId: profile?.presetId || "avatar-01",
         createdAt: data.createdAt?.toMillis?.() || null,
       };
     });

@@ -13,7 +13,10 @@ import {
   sendPasswordResetEmail,
   onAuthStateChanged,
   signInAnonymously,
-  sendEmailVerification
+  sendEmailVerification,
+  EmailAuthProvider,
+  linkWithCredential,
+  linkWithPopup,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // Firestore
@@ -101,9 +104,12 @@ export {
 // Authentication exports
 export {
   GoogleAuthProvider,
+  EmailAuthProvider,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
+  linkWithCredential,
+  linkWithPopup,
   signOut,
   sendPasswordResetEmail,
   onAuthStateChanged,

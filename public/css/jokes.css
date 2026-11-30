@@ -1064,7 +1064,7 @@ button[data-reaction-type="notFunny"] .reaction-emoji-animate {
 }
 
 .starter-community-jokes > summary::after {
-  content: "＋";
+  content: "\002B";
   font-size: 20px;
 }
 
@@ -1083,4 +1083,29 @@ button[data-reaction-type="notFunny"] .reaction-emoji-animate {
   color: #aab7c8;
   font-size: 13px;
   padding: 0 12px;
+}
+
+
+.community-joke-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.community-joke-avatar,
+.community-joke-avatar-fallback {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.community-joke-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #263449;
+  font-size: 16px;
 }

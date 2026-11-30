@@ -367,3 +367,61 @@ jokesAuthReady.then(loadReactionStats).catch((error) => {
     error,
   );
 });
+
+// مراقبة النكت الجديدة وتجهيز التفاعلات تلقائيًا
+
+let reactionRefreshScheduled = false;
+
+const reactionObserver = new MutationObserver((mutations) => {
+  let foundNewMount = false;
+
+  for (const mutation of mutations) {
+    for (const node of mutation.addedNodes) {
+      if (node.nodeType !== Node.ELEMENT_NODE) continue;
+
+      const mounts = [];
+
+      if (node.matches("[data-reactions-for]")) {
+        mounts.push(node);
+      }
+
+      node.querySelectorAll?.("[data-reactions-for]")
+        .forEach((mount) => mounts.push(mount));
+
+      if (mounts.length) {
+        foundNewMount = true;
+        mounts.forEach(renderReactionMount);
+      }
+    }
+  }
+
+  // تحميل البيانات المحفوظة مرة واحدة لكل دفعة جديدة
+  if (foundNewMount && !reactionRefreshScheduled) {
+    reactionRefreshScheduled = true;
+
+    queueMicrotask(async () => {
+      try {
+        await jokesAuthReady;
+        await loadReactionStats();
+      } catch (error) {
+        console.error(
+          "[LOLME Jokes] Refresh reactions failed:",
+          error,
+        );
+      } finally {
+        reactionRefreshScheduled = false;
+      }
+    });
+  }
+});
+
+reactionObserver.observe(document.body, {
+  childList: true,
+  subtree: true,
+});
+
+
+reactionObserver.observe(document.body, {
+  childList: true,
+  subtree: true,
+});

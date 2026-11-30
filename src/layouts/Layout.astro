@@ -41,8 +41,10 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
     <!-- SEO DESCRIPTION -->
     <meta
       name="description"
-      content={description ||
-        "اختبارات شخصية، نكت مضحكة، ومقالات خفيفة تساعدك تكتشف نفسك وتستمتع بوقتك."}
+      content={
+        description ||
+        "اختبارات شخصية، نكت مضحكة، ومقالات خفيفة تساعدك تكتشف نفسك وتستمتع بوقتك."
+      }
     />
 
     <!-- TITLE -->
@@ -68,8 +70,10 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
     />
     <meta
       property="og:description"
-      content={description ||
-        "🔥 منصة ترفيه كاملة! العب مع صحابك، جرّب اختبارات مسلية، واستمتع بمحتوى خفيف يغير مودك 😏🎮"}
+      content={
+        description ||
+        "🔥 منصة ترفيه كاملة! العب مع صحابك، جرّب اختبارات مسلية، واستمتع بمحتوى خفيف يغير مودك 😏🎮"
+      }
     />
     <meta property="og:image" content={finalOg} />
     <meta property="og:image:width" content="1200" />
@@ -88,8 +92,10 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
     />
     <meta
       name="twitter:description"
-      content={description ||
-        "🔥 منصة ترفيه كاملة! العب مع صحابك، جرّب اختبارات مسلية، واستمتع بمحتوى خفيف يغير مودك 😏🎮"}
+      content={
+        description ||
+        "🔥 منصة ترفيه كاملة! العب مع صحابك، جرّب اختبارات مسلية، واستمتع بمحتوى خفيف يغير مودك 😏🎮"
+      }
     />
     <meta name="twitter:image" content={finalOg} />
 
@@ -158,21 +164,32 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
       <!-- <header class="page-header" style=" display:flex; justify-content:space-between; align-items:center; width:100%; max-width:1000px; margin:0 auto; padding:0.5rem 1rem; background:transparent; " > -->
       <header class="page-header">
         <!-- اليمين: اللينكات -->
-        <nav
-          class="header-nav"
-          style="display:flex; gap:10px; align-items:center;"
-        >
-          <a id="nav-home" href="/">🏠 الرئيسية</a>
+
+        <nav class="header-nav">
+          <a id="nav-home" href="/">
+            🏠 الرئيسية
+          </a>
+
           <span class="divider">|</span>
-          <a id="nav-articles" href="/jokes">😂 النكت</a>
-          <!-- <a id="nav-articles" href="/articles">📚 المقالات</a> -->
+
+          <div class="nav-dropdown">
+            <details>
+              <summary>
+                😂 النكت <span class="dropdown-arrow">▾</span>
+              </summary>
+
+              <div class="nav-dropdown-menu">
+                <a href="/jokes">😂 نكت LOLME</a>
+                <a href="/community-jokes">🤣 نكت المجتمع</a>
+              </div>
+            </details>
+          </div>
+
           <span class="divider">|</span>
-          <a id="account-nav-link" href="/login">👤 دخول</a>
-          <!-- <span class="divider">|</span> -->
-          <!-- <a href="/games">🎮 تصفّح الاختبارات</a> -->
-          <!-- <span id="toggle-theme" style="cursor:pointer; font-size:1.5rem;">
-            🌙
-          </span> -->
+
+          <a id="account-nav-link" href="/login">
+            👤 دخول
+          </a>
         </nav>
 
         <!-- اليسار: اللوجو -->
@@ -188,34 +205,30 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
       </header>
 
       <!-- العنوان الرئيسي -->
-      {
-        Astro.props.title && (
-          <div class="page-title">
-            <h1>{Astro.props.title}</h1>
-            {Astro.props.description && (
-              <p class="description">{Astro.props.description}</p>
-            )}
-          </div>
-        )
-      }
+      {Astro.props.title && (
+        <div class="page-title">
+          <h1>{Astro.props.title}</h1>
+          {Astro.props.description && (
+            <p class="description">{Astro.props.description}</p>
+          )}
+        </div>
+      )}
 
-      {
-        img && (
-          <div style="text-align:center; margin: 20px auto;">
-            <img
-              src={img}
-              alt={title}
-              style="
+      {img && (
+        <div style="text-align:center; margin: 20px auto;">
+          <img
+            src={img}
+            alt={title}
+            style="
         max-width: 600px; 
         width: 90%; 
         border-radius: 14px; 
         box-shadow: 0 4px 10px rgba(0,0,0,0.15);
       "
-              class="tilt-card"
-            />
-          </div>
-        )
-      }
+            class="tilt-card"
+          />
+        </div>
+      )}
 
       <!-- إعلان فوق -->
 
@@ -275,6 +288,24 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
           localStorage.setItem("theme", newTheme);
         });
       });
+
+      const jokesDropdown = document.querySelector(".nav-dropdown details");
+
+      if (jokesDropdown) {
+        // إغلاق القائمة عند الضغط خارجها
+        document.addEventListener("click", (event) => {
+          if (!jokesDropdown.contains(event.target)) {
+            jokesDropdown.open = false;
+          }
+        });
+
+        // إغلاق القائمة بزر Escape
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            jokesDropdown.open = false;
+          }
+        });
+      }
     </script>
 
     <script type="module">
@@ -340,28 +371,122 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
     <script is:inline type="module" src="/js/ad-mouse-glow.js"></script>
   </body>
 
-  <style>
-    .page-title {
-      max-width: 1000px; /* نفس عرض المقال */
-      margin: 20px auto; /* يسنتر الـ div داخل الصفحة */
-      text-align: center; /* يسنتر النصوص داخل الـ div */
-      padding: 0 15px; /* مسافة داخلية بسيطة */
-    }
+<style>
+  .page-title {
+    max-width: 1000px;
+    margin: 20px auto;
+    text-align: center;
+    padding: 0 15px;
+  }
 
-    .page-title h1 {
-      font-size: 2rem;
-      margin-bottom: 10px;
-    }
+  .page-title h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
 
-    .page-title .description {
-      font-size: 1.1rem;
-      color: var(--accent-color);
-      line-height: 1.6;
-    }
+  .page-title .description {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    line-height: 1.6;
+  }
 
-    .logo {
-      vertical-align: middle;
-    }
-  </style>
+  .logo {
+    vertical-align: middle;
+  }
+
+  /* قائمة النكت المنسدلة */
+  .nav-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-dropdown details {
+    position: relative;
+  }
+
+  .nav-dropdown summary {
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+    user-select: none;
+    font-weight: bold;
+    color: #009dff !important;
+  }
+
+  .nav-dropdown summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dropdown-arrow {
+    font-size: 12px;
+    margin-right: 2px;
+  }
+
+  /* القائمة المنسدلة */
+  .nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 175px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    z-index: 9999;
+
+    /* الحالة الافتراضية: مغلقة */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    /* حركة ناعمة */
+    transform: translateY(-10px) scale(0.96);
+    transform-origin: top right;
+
+    transition:
+      opacity 0.22s ease,
+      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s linear 0.28s;
+  }
+
+  /* عند فتح القائمة */
+  .nav-dropdown details[open] .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+
+    transition:
+      opacity 0.22s ease,
+      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s;
+  }
+
+  /* روابط القائمة */
+  .nav-dropdown-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 7px;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #009dff;
+
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  /* تأثير المرور على الروابط */
+  .nav-dropdown-menu a:hover {
+    background: rgba(0, 170, 255, 0.13);
+    transform: translateX(-3px);
+  }
+
+</style>
 
 </html>
