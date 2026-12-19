@@ -17,6 +17,12 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
 
 <html lang="ar" dir="rtl">
   <head>
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9947408531248001"
+      crossorigin="anonymous"
+    ></script>
     <!-- BASIC -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -371,122 +377,120 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
     <script is:inline type="module" src="/js/ad-mouse-glow.js"></script>
   </body>
 
-<style>
-  .page-title {
-    max-width: 1000px;
-    margin: 20px auto;
-    text-align: center;
-    padding: 0 15px;
-  }
+  <style>
+    .page-title {
+      max-width: 1000px;
+      margin: 20px auto;
+      text-align: center;
+      padding: 0 15px;
+    }
 
-  .page-title h1 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-  }
+    .page-title h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
 
-  .page-title .description {
-    font-size: 1.1rem;
-    color: var(--accent-color);
-    line-height: 1.6;
-  }
+    .page-title .description {
+      font-size: 1.1rem;
+      color: var(--accent-color);
+      line-height: 1.6;
+    }
 
-  .logo {
-    vertical-align: middle;
-  }
+    .logo {
+      vertical-align: middle;
+    }
 
-  /* قائمة النكت المنسدلة */
-  .nav-dropdown {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
+    /* قائمة النكت المنسدلة */
+    .nav-dropdown {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
 
-  .nav-dropdown details {
-    position: relative;
-  }
+    .nav-dropdown details {
+      position: relative;
+    }
 
-  .nav-dropdown summary {
-    cursor: pointer;
-    list-style: none;
-    white-space: nowrap;
-    user-select: none;
-    font-weight: bold;
-    color: #009dff !important;
-  }
+    .nav-dropdown summary {
+      cursor: pointer;
+      list-style: none;
+      white-space: nowrap;
+      user-select: none;
+      font-weight: bold;
+      color: #009dff !important;
+    }
 
-  .nav-dropdown summary::-webkit-details-marker {
-    display: none;
-  }
+    .nav-dropdown summary::-webkit-details-marker {
+      display: none;
+    }
 
-  .dropdown-arrow {
-    font-size: 12px;
-    margin-right: 2px;
-  }
+    .dropdown-arrow {
+      font-size: 12px;
+      margin-right: 2px;
+    }
 
-  /* القائمة المنسدلة */
-  .nav-dropdown-menu {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    min-width: 175px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 8px;
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    z-index: 9999;
+    /* القائمة المنسدلة */
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      min-width: 175px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      z-index: 9999;
 
-    /* الحالة الافتراضية: مغلقة */
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+      /* الحالة الافتراضية: مغلقة */
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
 
-    /* حركة ناعمة */
-    transform: translateY(-10px) scale(0.96);
-    transform-origin: top right;
+      /* حركة ناعمة */
+      transform: translateY(-10px) scale(0.96);
+      transform-origin: top right;
 
-    transition:
-      opacity 0.22s ease,
-      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      visibility 0s linear 0.28s;
-  }
+      transition:
+        opacity 0.22s ease,
+        transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s linear 0.28s;
+    }
 
-  /* عند فتح القائمة */
-  .nav-dropdown details[open] .nav-dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
+    /* عند فتح القائمة */
+    .nav-dropdown details[open] .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
 
-    transition:
-      opacity 0.22s ease,
-      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      visibility 0s;
-  }
+      transition:
+        opacity 0.22s ease,
+        transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 0s;
+    }
 
-  /* روابط القائمة */
-  .nav-dropdown-menu a {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 7px;
-    white-space: nowrap;
-    text-decoration: none;
-    color: #009dff;
+    /* روابط القائمة */
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+      text-decoration: none;
+      color: #009dff;
 
-    transition:
-      background 0.2s ease,
-      transform 0.2s ease;
-  }
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+    }
 
-  /* تأثير المرور على الروابط */
-  .nav-dropdown-menu a:hover {
-    background: rgba(0, 170, 255, 0.13);
-    transform: translateX(-3px);
-  }
-
-</style>
-
+    /* تأثير المرور على الروابط */
+    .nav-dropdown-menu a:hover {
+      background: rgba(0, 170, 255, 0.13);
+      transform: translateX(-3px);
+    }
+  </style>
 </html>
