@@ -1,4 +1,5 @@
 ---
+// src/pages/how-to-play.astro
 import Layout from "../layouts/Layout.astro";
 ---
 
