@@ -1,4 +1,38 @@
 ---
+export const prerender = false;
+
+export async function GET() {
+  return new Response(null, {
+    status: 410,
+    headers: {
+      "Cache-Control": "no-store",
+    },
+  });
+}
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ---
 import Layout from "../../layouts/Layout.astro";
 import { db } from "../../lib/firebase-admin.js";
 type Game = {
@@ -97,4 +131,4 @@ const subtitle = `اختبر نفسك وشوف مستواك 😏`;
   👉 
 </button>
     </section>
-</Layout>
+</Layout> -->
