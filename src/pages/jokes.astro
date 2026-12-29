@@ -515,8 +515,38 @@ const shuffledJokes10 = shuffleJokes(jokes10);
         window.shareJoke(button.dataset.shareJoke || "");
       });
     });
-  </script>
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-community-cta]");
 
+      if (!link) return;
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "community_cta_click", {
+          event_category: "engagement",
+          event_label: link.dataset.communityCta,
+          cta_target: link.href,
+          page_location: window.location.href,
+        });
+      }
+    });
+  </script>
+  <div class="community-joke-cta" dir="rtl">
+    <div>
+      <span class="community-joke-emoji">😂</span>
+      <h2>الضحك أحلى لما نكون مع بعض!</h2>
+      <p>
+        ادخل مجتمع LOLME، اقرأ نكت الناس، شوف إيه اللي بيضحّكهم، وشاركنا نكتتك.
+      </p>
+    </div>
+
+    <a href="/community-jokes" data-community-cta="community">
+      ادخل صفحة نكت الجمهور ←
+    </a>
+
+    <a href="/submit-joke" data-community-cta="submit">
+      ✍️ ابعت نكتتك وشاركنا الضحك
+    </a>
+  </div>
   <section
     class="daily-joke"
     aria-labelledby="daily-joke-title"
@@ -541,52 +571,37 @@ const shuffledJokes10 = shuffleJokes(jokes10);
         شارك النكتة 😂
       </button>
 
-      <a class="daily-joke__more" href="#jokes-list"> المزيد من النكت ↓ </a>
+      <a class="daily-joke__more" href="#jokes-list">
+        {" "}
+        المزيد من النكت ↓{" "}
+      </a>
     </div>
   </section>
-
-  <div class="community-joke-cta" dir="rtl">
-    <div>
-      <span class="community-joke-emoji">😂</span>
-      <h2>عندك نكتة أحلى من دول؟</h2>
-      <p>شاركنا نكتتك وخلي زوار LOLME يضحكوا معاك!</p>
-    </div>
-    <!-- <span class="coming-soon">قريبًا 🚀</span> -->
-    <a href="/submit-joke">ابعت نكتتك للمجتمع ←</a>
-  </div>
 
   <div class="jokes-page card">
     <AdvertiseBanner slot="jokes-1" />
 
     <h1>
-      نكت مضحكة جديدة <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      نكت مضحكة جديدة{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h1>
 
     <h3 id="jokes-list">
       الضحك وسيلة رائعة لتخفيف الضغط اليومي وإخراج الطاقة السلبية. استمتع
       بمجموعة من أظرف النكت التي ستجعلك تبتسم بصوت عالي، أنت ومن حولك. كل نكتة
-      هنا قصيرة وسهلة الهضم، مثالية لمشاركة المرح مع الأصدقاء أو العائلة. <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      هنا قصيرة وسهلة الهضم، مثالية لمشاركة المرح مع الأصدقاء أو العائلة.{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h3>
     <ul>
-      {
-        shuffledJokes.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}
-            <div class="joke-reactions" data-reactions-for={joke.id} /> <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}
+          <div class="joke-reactions" data-reactions-for={joke.id} /> <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -594,37 +609,29 @@ const shuffledJokes10 = shuffleJokes(jokes10);
     <AdvertiseBanner slot="jokes-2" />
 
     <h2>
-      نكت مضحكة جدا برضه <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      نكت مضحكة جدا برضه{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h2>
 
     <h3>
       اجعل يومك مليء بالمرح مع هذه النكت الطريفة! هذه المجموعة تجمع بين الفكاهة
       اليومية والمواقف الغريبة التي تجعل الضحك لا يتوقف. مثالية لقضاء وقت ممتع
-      مع الأصدقاء أو لرفع معنوياتك في أي لحظة. <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      مع الأصدقاء أو لرفع معنوياتك في أي لحظة.{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h3>
 
     <ul>
-      {
-        shuffledJokes2.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}{" "}
-            <div class="joke-reactions" data-reactions-for={joke.id} />
-            <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
-            <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes2.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}{" "}
+          <div class="joke-reactions" data-reactions-for={joke.id} />
+          <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
+          <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -638,27 +645,22 @@ const shuffledJokes10 = shuffleJokes(jokes10);
     <h3>
       هنا تجد النكت الغريبة والمفاجئة التي تخطف الأنفاس وتجبرك على الضحك فورًا!
       هذه النكت قصيرة لكنها مؤثرة، ستجعل مزاجك أفضل بسرعة، سواء كنت بمفردك أو مع
-      من تحب من العائلة والأصدقاء. <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      من تحب من العائلة والأصدقاء.{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h3>
 
     <ul>
-      {
-        shuffledJokes3.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}{" "}
-            <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
-            <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
-            <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes3.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}{" "}
+          <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
+          <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
+          <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -674,19 +676,17 @@ const shuffledJokes10 = shuffleJokes(jokes10);
     </h3>
 
     <ul>
-      {
-        shuffledJokes4.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}{" "}
-            <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
-            <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
-            <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes4.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}{" "}
+          <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
+          <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
+          <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -694,37 +694,29 @@ const shuffledJokes10 = shuffleJokes(jokes10);
     <AdvertiseBanner slot="jokes-5" />
 
     <h2>
-      نكت إوعى تضحك جامد <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      نكت إوعى تضحك جامد{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h2>
 
     <h3>
       هنا هتلاقي نكت مجنونة وغريبة تخليك تضحك من غير ما تحس 😂 نكت سريعة
       ومفاجئة، ترفع المود في ثواني، سواء كنت قاعد لوحدك أو مع أصحابك وعيلتك.
-      استعد لجرعة ضحك محترمة من نكت مفيش زيها! <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      استعد لجرعة ضحك محترمة من نكت مفيش زيها!{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h3>
 
     <ul>
-      {
-        shuffledJokes5.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}{" "}
-            <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
-            <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
-            <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes5.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}{" "}
+          <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
+          <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
+          <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -738,27 +730,22 @@ const shuffledJokes10 = shuffleJokes(jokes10);
     <h3>
       اضحك من قلبك مع نكت غريبة ودمها خفيف 😆 مجموعة نكت سريعة ومبدعة تخليك
       تبتسم غصب عنك، سواء بتقضي وقت راحة أو عايز ترفع المود شوية. اضمنلك جرعة
-      ضحك من العيار التقيل! <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      ضحك من العيار التقيل!{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h3>
 
     <ul>
-      {
-        shuffledJokes6.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}{" "}
-            <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
-            <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
-            <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes6.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}{" "}
+          <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
+          <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
+          <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -766,11 +753,8 @@ const shuffledJokes10 = shuffleJokes(jokes10);
     <AdvertiseBanner slot="jokes-7" />
 
     <h2>
-      نكت جرب تضحك جامد <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      نكت جرب تضحك جامد{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h2>
 
     <h3>
@@ -778,24 +762,21 @@ const shuffledJokes10 = shuffleJokes(jokes10);
       النكات من حين لآخر. وفي المقال ده جمعنالك أكبر عدد من النكت المصرية
       المضحكة جدًا من موقع نكت، اللي يعتبر أكبر مكتبة نكت على الإطلاق ومحدثة
       باستمرار 🤣.",
-
       <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h3>
 
     <ul>
-      {
-        shuffledJokes7.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}{" "}
-            <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
-            <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
-            <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes7.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}{" "}
+          <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
+          <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
+          <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -803,36 +784,28 @@ const shuffledJokes10 = shuffleJokes(jokes10);
     <AdvertiseBanner slot="jokes-8" />
 
     <h2>
-      نكت تموت من الضحك 😂 <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      نكت تموت من الضحك 😂{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h2>
 
     <h3>
       مجموعة جديدة من أجمد النكت المصرية اللي هتخليك تضحك لحد ما دموعك تنزل. خفة
-      دم المصريين مالهاش حدود، وتعليقاتهم مش ممكن تتكرر! <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      دم المصريين مالهاش حدود، وتعليقاتهم مش ممكن تتكرر!{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h3>
 
     <ul>
-      {
-        shuffledJokes8.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}{" "}
-            <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
-            <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
-            <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes8.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}{" "}
+          <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
+          <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
+          <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -840,33 +813,27 @@ const shuffledJokes10 = shuffleJokes(jokes10);
     <AdvertiseBanner slot="jokes-9" />
 
     <h2>
-      اخر نكت تضحك اوى وكفاية كدز بقز <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      اخر نكت تضحك اوى وكفاية كدز بقز{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h2>
 
     <h3>
       مجموعة نكت خفيفة دم وغريبة جدًا من الحياة اليومية، 🤣.,
-
       <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h3>
 
     <ul>
-      {
-        shuffledJokes9.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}{" "}
-            <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
-            <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
-            <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes9.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}{" "}
+          <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
+          <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
+          <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
   </div>
 
@@ -874,35 +841,27 @@ const shuffledJokes10 = shuffleJokes(jokes10);
     <AdvertiseBanner slot="jokes-10" />
 
     <h2>
-      نكت فيها لعب بالكلمات ومواقف غريبة كلها دمها خفيف زي الشعب المصري 💪 😂 <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      نكت فيها لعب بالكلمات ومواقف غريبة كلها دمها خفيف زي الشعب المصري 💪 😂{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h2>
 
     <h3>
-      مجموعة نكت مصرية قصيرة من النوع اللي يخليك تضحك حتى وانت مش ناوي 😅 <img
-        src={siteEmoji}
-        class="emoji-icon"
-        alt="site emoji"
-      />
+      مجموعة نكت مصرية قصيرة من النوع اللي يخليك تضحك حتى وانت مش ناوي 😅{" "}
+      <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
     </h3>
 
     <ul>
-      {
-        shuffledJokes10.map((joke) => (
-          <li class="card tilt-card" data-joke-id={joke.id}>
-            {joke.text}{" "}
-            <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
-            <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
-            <br />
-            <button type="button" class="share-btn" data-share-joke={joke.text}>
-              شارك الضحكة 😂
-            </button>
-          </li>
-        ))
-      }
+      {shuffledJokes10.map((joke) => (
+        <li class="card tilt-card" data-joke-id={joke.id}>
+          {joke.text}{" "}
+          <div class="joke-reactions" data-reactions-for={joke.id} />{" "}
+          <img src={siteEmoji} class="emoji-icon" alt="site emoji" />
+          <br />
+          <button type="button" class="share-btn" data-share-joke={joke.text}>
+            شارك الضحكة 😂
+          </button>
+        </li>
+      ))}
     </ul>
 
     <AdvertiseBanner slot="jokes-11" />
