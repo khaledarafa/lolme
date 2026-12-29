@@ -508,7 +508,6 @@ const shuffledJokes10 = shuffleJokes(jokes10);
           console.log("تم إلغاء المشاركة أو حدث خطأ:", err);
         }
       };
-
       document.addEventListener("click", (event) => {
         const button = event.target.closest("[data-share-joke]");
         if (!button) return;
@@ -516,16 +515,20 @@ const shuffledJokes10 = shuffleJokes(jokes10);
       });
     });
     document.addEventListener("click", (event) => {
-      const link = event.target.closest("[data-community-cta]");
+      const target = event.target;
+
+      if (!(target instanceof Element)) return;
+
+      const link = target.closest("[data-community-cta]");
 
       if (!link) return;
 
       if (typeof window.gtag === "function") {
         window.gtag("event", "community_cta_click", {
-          event_category: "engagement",
-          event_label: link.dataset.communityCta,
-          cta_target: link.href,
-          page_location: window.location.href,
+          cta_type: link.dataset.communityCta,
+          cta_url: link.href,
+          page_path: window.location.pathname,
+          transport_type: "beacon",
         });
       }
     });
