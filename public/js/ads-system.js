@@ -14,16 +14,16 @@ const ads = [
     title: "مونسيسي",
     views: 0,
   },
-  {
-    id: "moncellence-edm",
-    image: "/ads/moncellence-edm.webp",
-    link: "https://www.youtube.com/@Moncellence",
-    title: "🔥 Moncellence Music",
-    views: 0,
-    // desc: "اكتشف الموسيقى الإلكترونية والأغاني المختلفة على القناة.",
-    // cta: "🎧 استمع الآن",
-    // every: 4,
-  },
+  // {
+  //   id: "moncellence-edm",
+  //   image: "/ads/moncellence-edm.webp",
+  //   link: "https://www.youtube.com/@Moncellence",
+  //   title: "🔥 Moncellence Music",
+  //   views: 0,
+  //   // desc: "اكتشف الموسيقى الإلكترونية والأغاني المختلفة على القناة.",
+  //   // cta: "🎧 استمع الآن",
+  //   // every: 4,
+  // },
   {
     id: "grid5",
     title: "غيّر طريقة تفكيرك 🧠",
@@ -43,7 +43,7 @@ const ads = [
     every: 4,
   },
 
-  //  =======================================.  🎤 إعلان قناة Moncellence
+  //  ===============================.  🎤 إعلان قناة Moncellence
   {
     id: "moncellence-channel",
     title: "🎤 اكتشف عالم Moncellence",
@@ -161,32 +161,71 @@ function trackView(id) {
   console.log("view:", id);
 }
 
+// // 🚀 تشغيل السيستم
+// let currentMode = null;
+
+// function initAds() {
+//   const mobileMode = isMobile();
+
+//   // 👈 لو نفس الوضع، ما نعملش حاجة
+//   if (currentMode === mobileMode) return;
+
+//   currentMode = mobileMode;
+
+//   if (mobileMode) {
+//     renderMobileAd();
+//   } else {
+//     renderDesktopAd();
+//   }
+// }
+// window.addEventListener("resize", () => {
+//   initAds();
+// });
+// document.addEventListener("DOMContentLoaded", initAds);
+
+// setInterval(() => {
+//   if (isMobile()) {
+//     renderMobileAd();
+//   } else {
+//     renderDesktopAd();
+//   }
+// }, 20000); // كل 20 ثانية
+
+
 // 🚀 تشغيل السيستم
 let currentMode = null;
 
 function initAds() {
   const mobileMode = isMobile();
 
-  // 👈 لو نفس الوضع، ما نعملش حاجة
+  // لو نفس وضع الجهاز، لا نعيد التهيئة
   if (currentMode === mobileMode) return;
 
   currentMode = mobileMode;
 
   if (mobileMode) {
-    renderMobileAd();
-  } else {
-    renderDesktopAd();
+    // إيقاف الإعلان السفلي القديم على الموبايل فقط
+    const container = document.getElementById("mobile-ad");
+
+    if (container) {
+      container.style.display = "none";
+      container.innerHTML = "";
+    }
+
+    return;
   }
+
+  // إعلانات الكمبيوتر تظل تعمل
+  renderDesktopAd();
 }
-window.addEventListener("resize", () => {
-  initAds();
-});
+
+window.addEventListener("resize", initAds);
+
 document.addEventListener("DOMContentLoaded", initAds);
 
+// تحديث إعلانات الكمبيوتر فقط كل 20 ثانية
 setInterval(() => {
-  if (isMobile()) {
-    renderMobileAd();
-  } else {
+  if (!isMobile()) {
     renderDesktopAd();
   }
-}, 20000); // كل 20 ثانية
+}, 20000);

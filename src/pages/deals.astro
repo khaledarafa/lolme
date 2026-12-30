@@ -1,0 +1,401 @@
+---
+// src/pages/deals.astro
+import Layout from "../layouts/Layout.astro";
+
+export const prerender = true;
+import { deals } from "../data/deals.js";
+
+const activeDeals = deals.filter((product) => product.active);
+const categories = [...new Set(activeDeals.map((p) => p.category))];
+---
+
+<Layout
+  title="LOLME Deals | عروض ومنتجات مميزة"
+  description="اكتشف منتجات وعروض مختارة من LOLME."
+  showSideAds={false}
+  showFloatingAds={false}
+>
+  <section class="deals-page" dir="rtl">
+    <div class="deals-hero">
+      <span class="deals-eyebrow">LOLME PICKS</span>
+      <h2>لقطات تستاهل تشوفها! 🛍️</h2>
+      <p>
+        منتجات مميزة وعروض تستحق الاكتشاف، اختار اللي يعجبك وشوف تفاصيله.
+      </p>
+    </div>
+
+    <div class="deals-toolbar">
+      <div class="deals-toolbar__title">
+        <h3>اكتشف المنتجات</h3>
+        <span>عروض مختارة من AliExpress</span>
+      </div>
+<div class="deals-filters" aria-label="تصنيف المنتجات">
+  <button class="deal-filter is-active" type="button" data-category="all">
+    الكل
+  </button>
+
+  {categories.map((category) => (
+    <button
+      class="deal-filter"
+      type="button"
+      data-category={category}
+    >
+      {category === "pets" ? "الحيوانات الأليفة" : category}
+    </button>
+  ))}
+</div>
+      <!-- <div class="deals-filters" aria-label="تصنيف المنتجات">
+        <button class="deal-filter is-active" type="button" data-category="all">
+          الكل
+        </button>
+        <button class="deal-filter" type="button" data-category="electronics">
+          إلكترونيات
+        </button>
+        <button class="deal-filter" type="button" data-category="home">
+          المنزل
+        </button>
+        <button class="deal-filter" type="button" data-category="accessories">
+          إكسسوارات
+        </button>
+      </div> -->
+    </div>
+
+    <!-- <div id="deals-grid" class="deals-grid">
+      <div class="deals-empty" id="deals-empty">
+        <div class="deals-empty__icon">🛍️</div>
+        <h3>العروض بتتجهز!</h3>
+        <p>
+          قريبًا هتظهر هنا المنتجات المختارة وتفاصيلها وأسعارها وروابط الشراء.
+        </p>
+      </div>
+    </div> -->
+<div id="deals-grid" class="deals-grid">
+  {activeDeals.length > 0 ? (
+    activeDeals.map((product) => (
+      <article class="deal-card" data-product-category={product.category}>
+        <a
+          class="deal-image"
+          href={product.affiliateUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          aria-label={`شراء ${product.name}`}
+        >
+          <img src={product.image} alt={product.name} loading="lazy" />
+        </a>
+
+        <div class="deal-info">
+          <h3>{product.name}</h3>
+          <p>{product.description}</p>
+
+          <div class="deal-price">
+            <strong>
+              ${product.price.toFixed(2)}
+            </strong>
+            <span>{product.currency}</span>
+          </div>
+
+          {/* <div class="deal-commission">
+            أقصى عمولة ظاهرة: ${product.commission.toFixed(2)}
+          </div> */}
+
+          <a
+            class="deal-buy"
+            href={product.affiliateUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+          >
+            شاهد المنتج <span>←</span>
+          </a>
+        </div>
+      </article>
+    ))
+  ) : (
+    <div class="deals-empty">
+      <div class="deals-empty__icon">🛍️</div>
+      <h3>العروض بتتجهز!</h3>
+      <p>قريبًا هتظهر هنا المنتجات المختارة.</p>
+    </div>
+  )}
+</div>
+    <p class="deals-disclosure">
+      قد نحصل على عمولة عند الشراء من بعض الروابط، دون تكلفة إضافية عليك.
+    </p>
+  </section>
+</Layout>
+
+<style>
+.deals-page {
+  width: 100%;
+  max-width: 1150px;
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 10px 12px 45px;
+  color: var(--text-color);
+}
+
+  .deals-hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 55px 20px;
+    margin: 10px 0 35px;
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(0, 200, 150, .15), transparent 35%),
+      radial-gradient(circle at 85% 80%, rgba(0, 140, 255, .15), transparent 35%),
+      var(--card);
+    border: 1px solid var(--border-color);
+  }
+
+  .deals-eyebrow {
+    display: inline-block;
+    color: #00c99a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .deals-hero h2 {
+    font-size: clamp(25px, 5vw, 38px);
+    margin: 0 0 12px;
+  }
+
+  .deals-hero p {
+    max-width: 550px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .deals-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .deals-toolbar__title h3 {
+    margin: 0 0 5px;
+    font-size: 21px;
+  }
+
+  .deals-toolbar__title span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .deals-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .deal-filter {
+    border: 1px solid var(--border-color);
+    background: var(--card);
+    color: var(--text-color);
+    border-radius: 30px;
+    padding: 8px 15px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s ease;
+  }
+
+  .deal-filter:hover,
+  .deal-filter.is-active {
+    background: #00b98b;
+    color: #071b17;
+    border-color: #00b98b;
+  }
+
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .deals-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 65px 20px;
+    border: 1px dashed var(--border-color);
+    border-radius: 18px;
+    background: var(--card);
+  }
+
+  .deals-empty__icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+  }
+
+  .deals-empty h3 {
+    margin: 0 0 10px;
+    font-size: 21px;
+  }
+
+  .deals-empty p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 420px;
+    margin: auto;
+    font-size: 14px;
+  }
+
+  .deals-disclosure {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .deals-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .deals-hero {
+      padding: 40px 16px;
+    }
+
+    .deals-toolbar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .deals-filters {
+      width: 100%;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 5px;
+    }
+
+    .deal-filter {
+      white-space: nowrap;
+    }
+
+    .deals-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+
+.deal-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  background: var(--card);
+  text-align: right;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.deal-card:hover {
+  transform: translateY(-4px);
+}
+
+.deal-image {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: rgba(128,128,128,.08);
+}
+
+.deal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.deal-info {
+  padding: 13px;
+}
+
+.deal-info h3 {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 7px;
+}
+
+.deal-info p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.deal-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 12px 0 7px;
+}
+
+.deal-price strong {
+  font-size: 22px;
+  color: var(--text-color);
+}
+
+.deal-price span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.deal-commission {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.deal-buy {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  padding: 11px;
+  border-radius: 9px;
+  background: var(--btn-primary);
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.deal-buy:hover {
+  opacity: .88;
+}
+
+@media (max-width: 600px) {
+  .deal-info {
+    padding: 9px;
+  }
+
+  .deal-price strong {
+    font-size: 19px;
+  }
+}
+
+</style>
+<script>
+  document.querySelectorAll(".deal-filter").forEach((button) => {
+    button.addEventListener("click", () => {
+      const category = button.getAttribute("data-category");
+
+      document.querySelectorAll(".deal-filter").forEach((item) => {
+        item.classList.toggle("is-active", item === button);
+      });
+
+      document.querySelectorAll(".deal-card").forEach((card) => {
+        const matches =
+          category === "all" ||
+          card.getAttribute("data-product-category") === category;
+
+        (card as HTMLElement).style.display = matches ? "" : "none";
+      });
+    });
+  });
+</script>

@@ -4,7 +4,15 @@ import Footer from "../components/Footer.astro";
 import Analytics from "@vercel/analytics/astro";
 import AdsInjector from "../components/AdsInjector.astro";
 import PublicFeedback from "../components/PublicFeedback.astro";
-const { title = "", description, img, ogImage } = Astro.props;
+// const { title = "", description, img, ogImage } = Astro.props;
+const {
+  title = "",
+  description,
+  img,
+  ogImage,
+  showSideAds = true,
+  showFloatingAds = true,
+} = Astro.props;
 // import "../../css/style.css";
 const v = Date.now();
 
@@ -238,10 +246,16 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
 
       <!-- إعلان فوق -->
 
-      <AdsInjector
+      <!-- <AdsInjector
         showTop={true}
         showSide={true}
         showFloating={true}
+        showBottom={false}
+      /> -->
+      <AdsInjector
+        showTop={true}
+        showSide={showSideAds}
+        showFloating={showFloatingAds}
         showBottom={false}
       />
       <!-- محتوى الصفحة -->

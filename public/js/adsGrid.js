@@ -1,3 +1,4 @@
+// public/js/adsGrid.js
 import {
   db,
   collection,
