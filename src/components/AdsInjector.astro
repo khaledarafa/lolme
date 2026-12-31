@@ -13,9 +13,10 @@
 // import { adsConfig } from "../data/adsConfig.js";
 // import AdBox from "./AdBox.astro";
 
-const ua = Astro.request.headers.get("user-agent") || "";
-const isMobile =
-  /(Mobile|Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop)/i.test(ua);
+// const ua = Astro.request.headers.get("user-agent") || "";
+// const isMobile =
+//   /(Mobile|Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop)/i.test(ua);
+const isMobile = false;
 
 // type AdItem = {
 //   id: string;
@@ -476,3 +477,13 @@ const {
 <script type="module" src={`/js/tilt-cards.js?v=${v}`}></script>
 <script type="module" src={`/js/floating-ads-analytics.js?v=${v}`}></script>
 <script type="module" src={`/js/ads-slots.js?v=${v}`}></script>
+
+<style>
+  @media (max-width: 767px) {
+  .ad-right,
+  .ad-left,
+  .ad-floating {
+    display: none !important;
+  }
+}
+</style>
