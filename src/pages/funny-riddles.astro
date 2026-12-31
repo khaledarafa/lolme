@@ -1,0 +1,744 @@
+---
+// src/pages/funny-riddles.astro
+export const prerender = true;
+import Layout from "../layouts/Layout.astro";
+
+const questions = [
+  {
+    q: "إيه الحاجة اللي كل ما تاخد منها تكبر؟",
+    options: ["الحفرة", "الفلوس", "الشنطة"],
+    answer: 0,
+    explanation: "الحفرة! كل ما تشيل منها تراب تكبر 😂",
+  },
+  {
+    q: "إيه اللي له أسنان ومبيعضش؟",
+    options: ["التمساح", "المشط", "القرش"],
+    answer: 1,
+    explanation: "المشط، أسنانه لترتيب الشعر مش للعض!",
+  },
+  {
+    q: "إيه اللي بيجري ومبيمشيش؟",
+    options: ["القطار", "المية", "الولد المستعجل"],
+    answer: 1,
+    explanation: "المية الجارية، بتجري من غير رجلين.",
+  },
+  {
+    q: "إيه اللي كل ما زاد نقص؟",
+    options: ["العمر المتبقي", "الوزن", "عدد الأصدقاء"],
+    answer: 0,
+    explanation: "العمر المتبقي، كل يوم بيعدي منه بيقل.",
+  },
+  {
+    q: "إيه اللي عنده عين واحدة ومبيشوفش؟",
+    options: ["الإبرة", "السمكة", "القطة"],
+    answer: 0,
+    explanation: "الإبرة، عينها بنعدي منها الخيط.",
+  },
+  {
+    q: "إيه اللي بيتكلم كل لغات العالم؟",
+    options: ["المترجم", "الصدى", "المدرس"],
+    answer: 1,
+    explanation: "الصدى بيردد أي كلام يسمعه، مهما كانت لغته.",
+  },
+  {
+    q: "إيه اللي لو حطيته في التلاجة ميبردش؟",
+    options: ["الفلفل", "الشطة", "الثلج"],
+    answer: 1,
+    explanation: "الشطة! هتفضل حارة حتى لو بردت 😂",
+  },
+  {
+    q: "إيه اللي بيكتب ومبيعرفش يقرأ؟",
+    options: ["القلم", "الطالب", "الكتاب"],
+    answer: 0,
+    explanation: "القلم بيكتب، بس مش بيقرأ اللي كتبه!",
+  },
+  {
+    q: "إيه اللي كل الناس بتدوس عليه وهو مش بيزعل؟",
+    options: ["الزرار", "الأرض", "الكرسي"],
+    answer: 1,
+    explanation: "الأرض، كلنا بندوس عليها طول اليوم.",
+  },
+  {
+    q: "إيه اللي عنده رقبة ومفيش عنده رأس؟",
+    options: ["الزجاجة", "الزرافة", "الإنسان"],
+    answer: 0,
+    explanation: "الزجاجة، ليها رقبة من غير رأس.",
+  },
+  {
+    q: "إيه اللي بيطلع من المية ولو رجع لها يموت؟",
+    options: ["السمك", "الملح", "الضفدع"],
+    answer: 1,
+    explanation: "الملح، لما يدوب في المية بيختفي شكله.",
+  },
+  {
+    q: "إيه اللي عنده مفاتيح كتير ومبيفتحش باب؟",
+    options: ["النجار", "البيانو", "البواب"],
+    answer: 1,
+    explanation: "البيانو، مفاتيحه للعزف مش لفتح الأبواب.",
+  },
+  {
+    q: "إيه اللي له أربع رجلين ومبيقدرش يمشي؟",
+    options: ["الترابيزة", "الحصان", "الكلب"],
+    answer: 0,
+    explanation: "الترابيزة، رجلينها ثابتين في مكانهم.",
+  },
+  {
+    q: "إيه اللي كل ما نشف زاد بلل؟",
+    options: ["الفوطة", "الصابون", "المنشفة الورق"],
+    answer: 0,
+    explanation: "الفوطة، كل ما تنشف حاجة بتتشرب مية.",
+  },
+  {
+    q: "إيه اللي بيشوف كل حاجة ومش عنده عيون؟",
+    options: ["المراية", "الكاميرا", "الشباك"],
+    answer: 1,
+    explanation: "الكاميرا بتسجل الصور من غير ما يكون عندها عيون.",
+  },
+  {
+    q: "إيه اللي بيكسر من غير ما يلمس؟",
+    options: ["الزجاج", "الوعد", "الحجر"],
+    answer: 1,
+    explanation: "الوعد! ممكن تكسر وعدك من غير ما تلمسه.",
+  },
+  {
+    q: "إيه اللي بيكون أخضر في الأرض وأسود في السوق وأحمر في البيت؟",
+    options: ["الشاي", "البطيخ", "الفلفل"],
+    answer: 0,
+    explanation: "الشاي، أخضر وهو نبات، وأسود بعد التجفيف، وأحمر بعد التحضير.",
+  },
+  {
+    q: "إيه اللي بيكبر لما تاكله ويصغر لما تشربه؟",
+    options: ["الجوع", "النار", "الكرش"],
+    answer: 1,
+    explanation: "النار، بتكبر بالوقود وبتنطفي بالمية.",
+  },
+  {
+    q: "إيه اللي موجود في وسط مكة؟",
+    options: ["الكعبة", "حرف الكاف", "المسجد"],
+    answer: 1,
+    explanation: "حرف الكاف هو اللي في وسط كلمة مكة.",
+  },
+  {
+    q: "إيه اللي ليه أوراق ومش شجرة؟",
+    options: ["الكتاب", "الورد", "العصفور"],
+    answer: 0,
+    explanation: "الكتاب، أوراقه مكتوبة بدل ما تكون خضراء.",
+  },
+  {
+    q: "إيه اللي بيعدي من الزجاج من غير ما يكسره؟",
+    options: ["الحجر", "النور", "الحديد"],
+    answer: 1,
+    explanation: "النور بيعدي من الزجاج الشفاف عادي.",
+  },
+  {
+    q: "إيه اللي كل ما مشي ساب جزء منه وراه؟",
+    options: ["القلم الرصاص", "الساعة", "العربية"],
+    answer: 0,
+    explanation: "القلم الرصاص، بيسيب أثر الكتابة كل ما نستخدمه.",
+  },
+  {
+    q: "إيه اللي موجود في السماء ولو زودنا له حرف بقى في الأرض؟",
+    options: ["نجم", "قمر", "سحاب"],
+    answer: 0,
+    explanation: "نجم، ولو أضفت له ميم في أوله يبقى منجم.",
+  },
+  {
+    q: "إيه اللي مبيتحركش غير لما تخبطه على دماغه؟",
+    options: ["المسمار", "القط", "الساعة"],
+    answer: 0,
+    explanation: "المسمار، محتاج شاكوش عشان يدخل في الحيطة.",
+  },
+  {
+    q: "إيه اللي لو نطقت اسمه كسرته؟",
+    options: ["الزجاج", "الصمت", "الباب"],
+    answer: 1,
+    explanation: "الصمت، أول ما تتكلم خلاص كسرت الصمت.",
+  },
+  {
+    q: "إيه اللي عنده مدن من غير بيوت وأنهار من غير مية؟",
+    options: ["الخريطة", "الحديقة", "المدرسة"],
+    answer: 0,
+    explanation: "الخريطة، بتوضح المدن والأنهار من غير وجودها فعليًا.",
+  },
+  {
+    q: "إيه اللي بيحمل سفن ضخمة ومبيقدرش يحمل مسمار؟",
+    options: ["البحر", "الطائرة", "القطار"],
+    answer: 0,
+    explanation: "البحر بيحمل السفن، لكن المسمار لو وقع فيه ممكن يغرق.",
+  },
+  {
+    q: "إيه اللي كل ما ضربته صوته يعلى؟",
+    options: ["الطبل", "الوسادة", "الكتاب"],
+    answer: 0,
+    explanation: "الطبل، كل ما تخبط عليه بيطلع صوت.",
+  },
+  {
+    q: "إيه اللي بيكون قدامك طول الوقت ومش بتقدر تشوفه؟",
+    options: ["الماضي", "المستقبل", "الحيطة"],
+    answer: 1,
+    explanation: "المستقبل، لسه مجاش عشان تشوفه.",
+  },
+  {
+    q: "إيه اللي عنده قلب ومفيهوش نبض؟",
+    options: ["ورق الكوتشينة", "الإنسان", "العصفور"],
+    answer: 0,
+    explanation: "ورق الكوتشينة، فيه رمز القلب لكنه مش قلب حقيقي.",
+  },
+
+  {
+    q: "واحد خرج تحت المطر من غير شمسية ولا قبعة، ومع ذلك شعره ما اتبلش. ليه؟",
+    options: ["كان بيجري بسرعة", "أصلع", "المطر كان خفيف"],
+    answer: 1,
+    explanation: "لأنه أصلع، مفيش شعر يتبل 😂",
+  },
+  {
+    q: "إيه الحاجة اللي كل ما استخدمتها أكتر، كل ما قصرت؟",
+    options: ["القلم الرصاص", "الكتاب", "المسطرة"],
+    answer: 0,
+    explanation: "القلم الرصاص، كل ما تبريه وتكتب بيه بيقصر.",
+  },
+  {
+    q: "راجل عنده 4 بنات، وكل بنت عندها أخ واحد. عنده كام طفل؟",
+    options: ["8", "5", "4"],
+    answer: 1,
+    explanation: "أربع بنات وأخ واحد مشترك بينهم، يعني 5 أطفال.",
+  },
+  {
+    q: "لو عندك 3 تفاحات وأخدت منهم 2، يبقى معاك كام تفاحة؟",
+    options: ["واحدة", "خمسة", "اتنين"],
+    answer: 2,
+    explanation: "أنت أخدت تفاحتين، يبقى معاك اتنين.",
+  },
+  {
+    q: "إيه اللي بيجري من غير رجلين وبيعدي من غير ما يستأذن؟",
+    options: ["القطار", "الوقت", "الطفل"],
+    answer: 1,
+    explanation: "الوقت بيعدي سواء استأذنت منه أو لأ!",
+  },
+  {
+    q: "واحد عنده 10 سمكات في حوض، مات منهم 3. فاضل كام سمكة في الحوض؟",
+    options: ["7", "10", "3"],
+    answer: 1,
+    explanation: "العشرة لسه في الحوض، حتى السمكات اللي ماتت.",
+  },
+  {
+    q: "إيه اللي ممكن تملكه من غير ما تشوفه، والناس تسمعه منك؟",
+    options: ["صوتك", "اسمك", "ظلك"],
+    answer: 0,
+    explanation: "صوتك، أنت بتملكه وبتسمعه والناس بتسمعه منك.",
+  },
+  {
+    q: "إيه اللي كل ما قربت منه بَعُد عنك؟",
+    options: ["الأفق", "الباب", "الكرسي"],
+    answer: 0,
+    explanation: "الأفق، كل ما تمشي ناحيته تلاقيه لسه بعيد.",
+  },
+  {
+    q: "إيه اللي لو نطقت اسمه كسرت الحالة اللي هو فيها؟",
+    options: ["السر", "الصمت", "الظل"],
+    answer: 1,
+    explanation: "الصمت، بمجرد ما تتكلم بتكسر الصمت.",
+  },
+  {
+    q: "إيه اللي ممكن يدخل المية ومش يتبل؟",
+    options: ["السمكة", "الظل", "الإسفنجة"],
+    answer: 1,
+    explanation: "الظل ممكن يظهر على سطح المية، لكنه مش جسم مادي عشان يتبل.",
+  },
+  {
+    q: "إيه اللي ممكن يكون أبيض وأسود، ويخليك تسافر من غير ما تتحرك؟",
+    options: ["التلفزيون", "كتاب", "الورقة"],
+    answer: 1,
+    explanation: "الكتاب ممكن ياخدك بخيالك لبلاد وأماكن مختلفة.",
+  },
+  {
+    q: "إيه اللي بيطلع من البيت ومبيمشيش، ويدخل بيوت كتير؟",
+    options: ["الرسالة", "الكرسي", "النافذة"],
+    answer: 0,
+    explanation: "الرسالة بتخرج من بيت وتوصل لبيوت تانية.",
+  },
+  {
+    q: "إيه اللي كل ما تاخد منه يفضل موجود، لكن لو قسمته ممكن يختفي؟",
+    options: ["المعلومة", "التفاحة", "الفلوس"],
+    answer: 0,
+    explanation: "المعلومة تقدر تنقلها لناس كتير من غير ما تنقص منك.",
+  },
+  {
+    q: "إيه اللي له أسنان كتير لكنه مش بياكل؟",
+    options: ["المشط", "التمساح", "القرش"],
+    answer: 0,
+    explanation: "المشط، أسنانه لترتيب الشعر مش للأكل.",
+  },
+  {
+    q: "إيه اللي عنده لسان لكنه مش بيتكلم؟",
+    options: ["الحذاء", "الإنسان", "البغبغان"],
+    answer: 0,
+    explanation: "الحذاء عنده لسان تحت الرباط، لكنه طبعًا مش بيتكلم.",
+  },
+  {
+    q: "إيه اللي عنده إيدين لكنه مش بيقدر يسلم عليك؟",
+    options: ["الساعة", "الإنسان", "القرد"],
+    answer: 0,
+    explanation: "الساعة عندها عقارب بنسميهم إيدين، لكن مش بتسلم!",
+  },
+  {
+    q: "إيه اللي كل ما زاد عدد ثقوبه قدر يشيل مية أكتر؟",
+    options: ["الإسفنجة", "الدلو", "الكوباية"],
+    answer: 0,
+    explanation: "الإسفنجة فيها مسام وثقوب صغيرة بتمتص المية.",
+  },
+  {
+    q: "إيه اللي بيتولد كبير ويموت صغير؟",
+    options: ["الشمعة", "الطفل", "الشجرة"],
+    answer: 0,
+    explanation: "الشمعة بتكون طويلة في البداية وبتقصر مع الاحتراق.",
+  },
+  {
+    q: "إيه اللي ليه عين ومبيشوفش، وليه رجل ومبيمشيش؟",
+    options: ["الإبرة", "الإنسان", "الحصان"],
+    answer: 0,
+    explanation: "الإبرة ليها عين للخيط، وليها رجل أو طرف مدبب.",
+  },
+  {
+    q: "إيه اللي كل ما زاد ارتفاعه قل حجمه؟",
+    options: ["الشمعة", "الجبل", "البرج"],
+    answer: 0,
+    explanation: "كل ما الشمعة تحترق، طولها بيقل.",
+  },
+  {
+    q: "إيه اللي ممكن تشوفه في الليل 3 مرات وفي النهار مرة واحدة؟",
+    options: ["حرف اللام", "حرف النون", "حرف الراء"],
+    answer: 0,
+    explanation: "حرف اللام موجود 3 مرات في كلمة الليل ومرة في كلمة النهار.",
+  },
+  {
+    q: "إيه اللي له رقبة من غير رأس، وبطن من غير أكل؟",
+    options: ["الزجاجة", "الإنسان", "الطائر"],
+    answer: 0,
+    explanation: "الزجاجة ليها رقبة وجسم أو بطن، لكنها مش كائن حي.",
+  },
+  {
+    q: "إيه اللي بيكبر لما تشاركه مع غيرك؟",
+    options: ["المعرفة", "السر", "الديون"],
+    answer: 0,
+    explanation: "المعرفة لما تنقلها لغيرك بتنتشر وتزيد.",
+  },
+  {
+    q: "إيه اللي ممكن تمسكه بإيدك الشمال وماتقدرش تمسكه بإيدك اليمين؟",
+    options: ["كوع إيدك اليمين", "إيدك الشمال", "قلم"],
+    answer: 0,
+    explanation:
+      "تقدر تمسك كوع إيدك اليمين بإيدك الشمال، لكن العكس مش ممكن بنفس الطريقة.",
+  },
+  {
+    q: "إيه اللي بيعدي على المدن والقرى والجبال لكنه ثابت في مكانه؟",
+    options: ["الطريق", "السيارة", "المسافر"],
+    answer: 0,
+    explanation: "الطريق بيمتد بين المدن والقرى والجبال، لكنه ثابت.",
+  },
+  {
+    q: "إيه اللي كل ما نشفته زاد بلل؟",
+    options: ["الفوطة", "الصابون", "الورق"],
+    answer: 0,
+    explanation: "الفوطة كل ما تنشف جسم مبلول بتتشرب مية أكتر.",
+  },
+  {
+    q: "إيه اللي عنده صفحات لكنه مش كتاب، وعنده نافذة لكنه مش بيت؟",
+    options: ["الكمبيوتر", "الشجرة", "السيارة"],
+    answer: 0,
+    explanation: "الكمبيوتر فيه صفحات ونوافذ على الشاشة.",
+  },
+  {
+    q: "إيه اللي بيكون قدامك طول الوقت ومش هتقدر تشوفه؟",
+    options: ["المستقبل", "الماضي", "الحيطة"],
+    answer: 0,
+    explanation: "المستقبل لسه مجاش عشان تشوفه.",
+  },
+  {
+    q: "إيه اللي لو قلبته زاد؟",
+    options: ["الرقم 6", "الرقم 8", "الرقم 3"],
+    answer: 0,
+    explanation: "لما تقلب الرقم 6 رأسًا على عقب يبقى 9، يعني زاد 3.",
+  },
+  {
+    q: "إيه اللي تقدر تكسره من غير ما تلمسه؟",
+    options: ["الوعد", "الزجاج", "الحجر"],
+    answer: 0,
+    explanation: "الوعد ممكن تكسره بمجرد إنك متنفذوش.",
+  },
+];
+---
+
+<Layout
+  title="ألغاز مضحكة مع الحل: 60 لغزًا مضحكًا اختبر ذكاءك بها | LOLME"
+description="اكتشف 60 لغزًا مضحكًا مع الحل والاختيارات. ألغاز سهلة ومسلية تختبر ذكاءك وتمنحك تحديًا ممتعًا، والعب مع أصحابك في LOLME."
+  img="/images/funny-riddles.webp"
+>
+  <main class="riddles-page">
+    <header class="hero">
+      <span class="eyebrow">😂 تحدي LOLME</span>
+      <h1>ألغاز مضحكة مع الحل</h1>
+      <p>
+        60 لغز مستنيينك! اختار إجابتك، اجمع النقاط، وشوف مين أذكى واحد في
+        التحدي.
+      </p>
+      <a href="#game" class="hero-btn">
+        يلا نبدأ التحدي 🚀
+      </a>
+    </header>
+
+    <section class="game" id="game" aria-label="لعبة الألغاز المضحكة">
+      <div class="game-top">
+        <div>
+          <span class="muted">اللغز</span>
+          <strong id="question-number">1 / 60</strong>
+        </div>
+        <div>
+          <span class="muted">النقاط</span>
+          <strong id="score">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress" class="progress-fill"></div>
+      </div>
+
+      <div id="questions-list">
+        {questions.map((q, i) => (
+          <article
+            class="question-card"
+            data-question={i}
+            data-answer={q.answer}
+            data-explanation={q.explanation}
+            hidden
+          >
+            <span class="question-label">فكر قبل ما تجاوب 🤔</span>
+            <h2>{q.q}</h2>
+
+            <div class="options">
+              {q.options.map((option, j) => (
+                <button type="button" class="option" data-option={j}>
+                  <span class="option-letter">{["أ", "ب", "ج"][j]}</span>
+                  <span>{option}</span>
+                </button>
+              ))}
+            </div>
+
+            <div class="feedback" hidden aria-live="polite"></div>
+          </article>
+        ))}
+      </div>
+
+      <div id="result" class="result" hidden>
+        <div class="result-emoji" id="result-emoji">
+          🏆
+        </div>
+        <h2>خلصت التحدي يا نجم!</h2>
+        <div class="final-score">
+          <span id="final-score">0</span>
+          <small>من 60 نقطة</small>
+        </div>
+        <p id="result-message"></p>
+        <button type="button" id="restart" class="primary-btn">
+          العب تاني 🔄
+        </button>
+      </div>
+
+      <button type="button" id="next-question" class="primary-btn" hidden>
+        اللغز اللي بعده ←
+      </button>
+    </section>
+
+    <section class="seo-content">
+      <h2>ألغاز مضحكة وسهلة مع الحل</h2>
+      <p>
+        بتحب الفوازير والألغاز؟ جمعنالك ألغاز مضحكة ومتنوعة تختبر سرعة تفكيرك
+        وتخليك تضحك. حاول تختار الإجابة بنفسك قبل ما تشوف الحل، وتحدى أصحابك
+        تعرف مين هيجيب أعلى نتيجة.
+      </p>
+
+      <h2>هل تقدر تحل الألغاز الصعبة؟</h2>
+      <p>
+        مش كل لغز إجابته واضحة من أول مرة! ركز في صياغة اللغز، وفكر في المعاني
+        المختلفة للكلمات قبل اختيار إجابتك. أحيانًا أبسط إجابة هي اللي بتكون صح.
+      </p>
+
+      <h2>العب ألغاز مضحكة مع أصحابك</h2>
+      <p>
+        لو حابب تحول التحدي لمنافسة جماعية، ادخل لعبة LOLME، أنشئ غرفة وشارك
+        كودها مع أصحابك واستمتعوا بالأسئلة والتحديات.
+      </p>
+      <a href="/how-to-play" class="group-play-btn">
+        🎮 العب مع أصحابك
+        <span>أنشئ غرفة وابدأ التحدي الجماعي</span>
+      </a>
+    </section>
+  </main>
+
+  <script src="/js/funny-riddles.js" defer></script>
+</Layout>
+
+<style>
+  .riddles-page {
+    max-width: 850px;
+    margin: auto;
+    padding: 18px 12px 50px;
+    color: var(--text-color, #fff);
+  }
+
+  .hero {
+    text-align: center;
+    padding: 35px 18px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #312e81, #581c87, #831843);
+    margin-bottom: 22px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    background: #ffffff20;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+  }
+
+  .hero h1 {
+    margin: 16px 0 10px;
+    font-size: clamp(27px, 5vw, 42px);
+    color: white;
+  }
+
+  .hero p {
+    color: #eee;
+    line-height: 1.8;
+  }
+
+  .hero-btn,
+  .primary-btn,
+  .secondary-btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 11px;
+    padding: 13px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .hero-btn,
+  .primary-btn {
+    background: #22c55e;
+    color: #07130a;
+  }
+
+  .hero-btn {
+    margin-top: 10px;
+  }
+
+  .game {
+    background: var(--bg-color, #111827);
+    border: 1px solid #8b5cf644;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 30px #0002;
+  }
+
+  .game-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  .game-top div {
+    display: grid;
+    gap: 5px;
+  }
+
+  .muted {
+    color: #999;
+    font-size: 13px;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: #ffffff18;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0 25px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: #22c55e;
+    transition: width 0.25s ease;
+  }
+
+  .question-label {
+    color: #a78bfa;
+    font-size: 13px;
+  }
+
+  .question-card h2 {
+    font-size: clamp(20px, 4vw, 27px);
+    line-height: 1.7;
+    margin: 14px 0 22px;
+  }
+
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px;
+    border-radius: 11px;
+    border: 1px solid #ffffff25;
+    background: #ffffff08;
+    color: inherit;
+    text-align: right;
+    font: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .option:hover:not(:disabled) {
+    border-color: #a78bfa;
+    background: #8b5cf622;
+  }
+
+  .option:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+
+  .option-letter {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #8b5cf633;
+    border-radius: 8px;
+    font-weight: bold;
+  }
+
+  .option.correct {
+    border-color: #22c55e;
+    background: #22c55e20;
+  }
+
+  .option.wrong {
+    border-color: #ef4444;
+    background: #ef444420;
+  }
+
+  .feedback {
+    margin-top: 17px;
+    padding: 15px;
+    border-radius: 11px;
+    background: #8b5cf622;
+    line-height: 1.8;
+  }
+
+  .result {
+    text-align: center;
+    padding: 20px 5px;
+  }
+
+  .result-emoji {
+    font-size: 55px;
+  }
+
+  .final-score {
+    font-size: 48px;
+    font-weight: 900;
+    color: #22c55e;
+    margin: 15px 0;
+  }
+
+  .final-score small {
+    display: block;
+    color: #aaa;
+    font-size: 14px;
+  }
+
+  .result p {
+    line-height: 1.8;
+  }
+
+  .secondary-btn {
+    display: block;
+    margin-top: 12px;
+    border: 1px solid #8b5cf6;
+    color: inherit;
+  }
+
+  #next-question {
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .seo-content {
+    margin-top: 35px;
+    line-height: 1.9;
+  }
+
+  .seo-content h2 {
+    font-size: 21px;
+    margin-top: 25px;
+  }
+
+  .text-link {
+    color: #a78bfa;
+    font-weight: bold;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 500px) {
+    .game {
+      padding: 15px;
+    }
+    .hero {
+      padding: 28px 13px;
+    }
+  }
+
+  .group-play-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 18px auto 10px;
+    padding: 14px 30px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 5px 18px rgba(124, 58, 237, 0.3);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .group-play-btn span {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  .group-play-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(219, 39, 119, 0.35);
+  }
+</style>
