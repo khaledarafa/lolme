@@ -532,6 +532,18 @@ const shuffledJokes10 = shuffleJokes(jokes10);
         });
       }
     });
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-game-promo]");
+      if (!button) return;
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "multiplayer_promo_click", {
+          promo_location: button.dataset.gamePromo,
+          destination: button.href,
+          page_path: window.location.pathname,
+        });
+      }
+    });
   </script>
   <div class="community-joke-cta" dir="rtl">
     <div>
@@ -580,7 +592,45 @@ const shuffledJokes10 = shuffleJokes(jokes10);
       </a>
     </div>
   </section>
+  <!-- 🎮 Multiplayer Game Promo -->
+  <section class="game-promo" dir="rtl">
+    <div class="game-promo-glow"></div>
 
+    <div class="game-promo-content">
+      <span class="game-promo-badge">🔥 تحدي أصحابك بدأ!</span>
+
+      <h2>
+        😂 بتضحك لوحدك؟
+        <span>طب تعالى نافس أصحابك!</span>
+      </h2>
+
+      <p>
+        اختبر معلوماتك في لعبة جماعية مليانة تحديات وأسئلة متنوعة. اعمل غرفة،
+        ابعت الكود لأصحابك، وشوف مين فيكم الأذكى! 🧠
+      </p>
+
+      <div class="game-promo-features">
+        <span>👥 العبوا مع بعض</span>
+        <span>🏆 منافسة مباشرة</span>
+        <span>🎯 أسئلة متنوعة</span>
+      </div>
+
+      <a href="/how-to-play" class="game-promo-btn" data-game-promo="jokes">
+        🎮 يلا نلعب دلوقتي
+        <span>←</span>
+      </a>
+
+      <small>اللعب مجاني.. والضحك مضمون 😂</small>
+    </div>
+
+    <div class="game-promo-art" aria-hidden="true">
+      <span class="game-emoji emoji-one">🎮</span>
+      <span class="game-emoji emoji-two">🏆</span>
+      <span class="game-emoji emoji-three">😂</span>
+      <span class="game-emoji emoji-four">🧠</span>
+      <div class="game-promo-orbit"></div>
+    </div>
+  </section>
   <div class="jokes-page card">
     <AdvertiseBanner slot="jokes-1" />
 

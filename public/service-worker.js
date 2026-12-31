@@ -1,49 +1,69 @@
-// // public/service-worker.js
+// public/service-worker.js
+const CACHE_NAME = "lolme-static-v2";
 
-const CACHE_NAME = 'lolme-static-v1';
-
-self.addEventListener('install', (e) => {
+self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then(keys =>
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter(k => k !== CACHE_NAME)
-          .map(k => caches.delete(k))
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       )
     )
   );
+
   self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
+self.addEventListener("fetch", (event) => {
   const req = event.request;
 
-  if (req.method !== 'GET') return;
+  if (req.method !== "GET") return;
 
   const url = new URL(req.url);
 
-  // ❌ HTML = من غير كاش
-  if (req.headers.get('accept')?.includes('text/html')) {
+  // تجاهل الطلبات الخارجية وطلبات Firebase
+  if (url.origin !== self.location.origin) return;
+
+  // لا نستخدم الكاش في بيئة التطوير
+  if (
+    url.hostname === "localhost" ||
+    url.hostname === "127.0.0.1"
+  ) return;
+
+  // HTML بدون كاش
+  if (req.headers.get("accept")?.includes("text/html")) {
     event.respondWith(fetch(req));
     return;
   }
 
-  // ✅ باقي الملفات (صور / CSS / JS)
-  event.respondWith(
-    caches.match(req).then(cached => {
-      const fetchPromise = fetch(req).then(res => {
-        if (url.origin === location.origin && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
-        }
-        return res;
-      });
+  // الملفات الثابتة فقط
+  const isStatic = /\.(js|css|png|jpg|jpeg|webp|svg|woff2)$/i.test(url.pathname);
 
-      return cached || fetchPromise;
-    })
+  if (!isStatic) return;
+
+  event.respondWith(
+    (async () => {
+      const cached = await caches.match(req);
+
+      try {
+        const response = await fetch(req);
+
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(req, response.clone());
+        }
+
+        return response;
+      } catch (error) {
+        if (cached) return cached;
+
+        throw error;
+      }
+    })()
   );
 });

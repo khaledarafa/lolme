@@ -1109,3 +1109,222 @@ button[data-reaction-type="notFunny"] .reaction-emoji-animate {
   background: #263449;
   font-size: 16px;
 }
+
+/* ==================================
+   LOLME MULTIPLAYER PROMO
+================================== */
+
+.game-promo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  width: min(100% - 24px, 1050px);
+  margin: 45px auto;
+  padding: 35px 32px;
+  box-sizing: border-box;
+
+  border: 1px solid rgba(91, 255, 155, .35);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(125, 45, 255, .22), transparent 45%),
+    linear-gradient(125deg, #101c2c, #17243b 55%, #102b2c);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, .3),
+    inset 0 0 25px rgba(72, 255, 157, .04);
+}
+
+.game-promo-glow {
+  position: absolute;
+  z-index: -1;
+  width: 230px;
+  height: 230px;
+  left: -80px;
+  top: -100px;
+  background: #8b5cf6;
+  opacity: .15;
+  filter: blur(65px);
+  border-radius: 50%;
+}
+
+.game-promo-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+}
+
+.game-promo-badge {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: rgba(34, 197, 94, .13);
+  border: 1px solid rgba(74, 222, 128, .35);
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.game-promo h2 {
+  margin: 17px 0 12px;
+  color: #fff;
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.5;
+  font-weight: 900;
+}
+
+.game-promo h2 span {
+  display: block;
+  color: #4ade80;
+}
+
+.game-promo p {
+  max-width: 580px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 2;
+  margin: 0 0 17px;
+}
+
+.game-promo-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.game-promo-features span {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  color: #e2e8f0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.game-promo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 13px 22px;
+  border-radius: 11px;
+
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #052e16 !important;
+  font-size: 15px;
+  font-weight: 900;
+  text-decoration: none !important;
+
+  box-shadow: 0 7px 22px rgba(34, 197, 94, .23);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.game-promo-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(34, 197, 94, .35);
+}
+
+.game-promo-content small {
+  display: block;
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.game-promo-art {
+  position: relative;
+  flex: 0 0 220px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+}
+
+.game-promo-orbit {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  border: 2px dashed rgba(74, 222, 128, .5);
+  box-shadow: 0 0 35px rgba(74, 222, 128, .12);
+  transform: rotate(-15deg);
+}
+
+.game-emoji {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  font-size: 34px;
+  background: linear-gradient(145deg, #273c56, #172338);
+  border: 1px solid rgba(255, 255, 255, .15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
+}
+
+.emoji-one {
+  top: 5px;
+  right: 65px;
+  transform: rotate(9deg);
+}
+
+.emoji-two {
+  bottom: 5px;
+  right: 20px;
+  transform: rotate(-12deg);
+}
+
+.emoji-three {
+  top: 55px;
+  left: 0;
+  transform: rotate(-10deg);
+}
+
+.emoji-four {
+  bottom: 0;
+  left: 30px;
+  transform: rotate(10deg);
+}
+
+@media (max-width: 650px) {
+  .game-promo {
+    flex-direction: column;
+    padding: 24px 18px;
+    gap: 8px;
+    text-align: center;
+    margin: 30px auto;
+  }
+
+  .game-promo-art {
+    order: -1;
+    flex-basis: auto;
+    width: 100%;
+    height: 125px;
+    transform: scale(.75);
+    margin: -10px 0;
+  }
+
+  .game-promo h2 {
+    font-size: 24px;
+  }
+
+  .game-promo p {
+    font-size: 13px;
+  }
+
+  .game-promo-features {
+    justify-content: center;
+  }
+
+  .game-promo-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

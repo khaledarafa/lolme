@@ -1,33 +1,4 @@
 ---
-export const prerender = false;
-
-export async function GET() {
-  return new Response(null, {
-    status: 410,
-    headers: {
-      "Cache-Control": "no-store",
-    },
-  });
-}
----
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- ---
 // src/pages/games/[slug].astr
 import Layout from "../../layouts/Layout.astro";
 import { db } from "../../lib/firebase-admin.js";
@@ -180,4 +151,17 @@ try {
         });
       });
   </script>
-</Layout> -->
+</Layout>
+
+<!-- ---
+export const prerender = false;
+
+export async function GET() {
+  return new Response(null, {
+    status: 410,
+    headers: {
+      "Cache-Control": "no-store",
+    },
+  });
+}
+--- -->

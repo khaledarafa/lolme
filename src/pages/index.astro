@@ -70,12 +70,12 @@ const homeButtons = [
   //   slug: "/play",
   //   img: "/play/rush/images/rush-menu-scene.png",
   // },
-  {
-    slug: "/tests/wealth",
-    title: "اختبار عقلية الثراء ✨🧠💰",
-    desc: "جاوب على شوية أسئلة بسيطة وهتعرف دماغك رايحة للوفرة… ولا لسه حابسة نفسها في الندرة 😂💸",
-    img: "/images/wealth-350.webp",
-  },
+  // {
+  //   slug: "/tests/wealth",
+  //   title: "اختبار عقلية الثراء ✨🧠💰",
+  //   desc: "جاوب على شوية أسئلة بسيطة وهتعرف دماغك رايحة للوفرة… ولا لسه حابسة نفسها في الندرة 😂💸",
+  //   img: "/images/wealth-350.webp",
+  // },
   // { title: "📸 اعمل ميميز دلوقتي", slug: "/meme", img: "/images/meme.webp" },
   // { title: "🔥 روّست صاحبك", slug: "/roast", img: "/images/roast.webp" },
   // { title: "🤣 صور مضحكة", slug: "/funnyImages", img: "/images/funny.webp" },
@@ -86,67 +86,105 @@ const homeButtons = [
 <Layout title="🤣 LOLME">
   <!-- 🔥 تثبيت التطبيق -->
   <section class="top-mini">
-    <button id="install-btn" class="install-btn appbtn">📲 ثبت التطبيق</button>
+    <button id="install-btn" class="install-btn appbtn">
+      📲 ثبت التطبيق
+    </button>
     <p>جرعة خفيفة من المرح اليومي 😌</p>
   </section>
 
   <!-- 😂 ايموجي -->
   <div class="imojidiv">
-    <div class="emoji" style="font-size:2rem;">🤣</div>
-    <div class="emoji" style="left:20%;">🤣</div>
-    <div class="emoji" style="left:35%;">😂</div>
-    <div class="emoji" style="left:50%;">😎</div>
-    <div class="emoji" style="left:65%;">🥳</div>
-    <div class="emoji" style="left:80%;">🤪</div>
-    <div class="emoji" style="font-size:2rem;">🥳</div>
+    <div class="emoji" style="font-size:2rem;">
+      🤣
+    </div>
+    <div class="emoji" style="left:20%;">
+      🤣
+    </div>
+    <div class="emoji" style="left:35%;">
+      😂
+    </div>
+    <div class="emoji" style="left:50%;">
+      😎
+    </div>
+    <div class="emoji" style="left:65%;">
+      🥳
+    </div>
+    <div class="emoji" style="left:80%;">
+      🤪
+    </div>
+    <div class="emoji" style="font-size:2rem;">
+      🥳
+    </div>
   </div>
-<div class="home-community-cta" dir="rtl">
-  <span>🤣</span>
-  <div>
-    <h3>مش بس هتضحك معانا.. كمان هتشاركنا ضحكتك!</h3>
-    <p>عندك نكتة؟ ابعتهالنا وخليها تظهر في مجتمع LOLME.</p>
+  <div class="home-community-cta" dir="rtl">
+    <span>🤣</span>
+    <div>
+      <h3>مش بس هتضحك معانا.. كمان هتشاركنا ضحكتك!</h3>
+      <p>عندك نكتة؟ ابعتهالنا وخليها تظهر في مجتمع LOLME.</p>
+    </div>
+    <!-- <span class="coming-soon">قريبًا 🚀</span> -->
+    <a href="/submit-joke">شارك نكتتك ←</a>
   </div>
-  <!-- <span class="coming-soon">قريبًا 🚀</span> -->
-  <a href="/submit-joke">شارك نكتتك ←</a>
-</div>
+
   <!-- 😂 محتوى ترفيهي -->
   <section class="fun-section">
     <h2>😂 جرب حاجة تضحكك</h2>
 
     <div class="home-grid grid">
-      {
-        homeButtons.map((btn, i) => (
-          <a href={btn.slug} class="home-card tilt-card">
-            <img src={btn.img} alt={btn.title} />
-            <div class="content">
-              <h3>{btn.title}</h3>
-            </div>
-          </a>
-        ))
-      }
+      {homeButtons.map((btn, i) => (
+        <a href={btn.slug} class="home-card tilt-card">
+          <img src={btn.img} alt={btn.title} />
+          <div class="content">
+            <h3>{btn.title}</h3>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 
   <!-- 🎮 اللعب -->
-  <!-- <section class="play-section">
+  <section class="play-section">
     <h2>🎮 العب مع صحابك الآن</h2>
 
+    <!-- بدء لعبة جديدة بشكل مستقل -->
+    <div class="new-game-action">
+      <a href="/how-to-play" class="play-btn new-game-btn">
+        🚀 افتح غرفة جديدة
+      </a>
+      <p>دوس يا نجم.. وما تخافش، الخسارة على حسابنا 😂🔥</p>
+    </div>
+
+    <!-- الانضمام إلى لعبة موجودة -->
     <div class="play-box">
-      <a href="/how-to-play" class="play-btn secondary">🚀 ابدأ لعبة جديدة</a>
+      <h3>🎯 معاك كود الغرفة؟</h3>
+      <p class="join-game-hint">
+        اكتب كود الغرفة واسمك عشان تدخل وتشارك في المنافسة.
+      </p>
 
       <input
         id="room-code"
-        placeholder="اكتب الكود"
+        placeholder="اكتب كود الغرفة"
         maxlength="4"
         class="code-input"
       />
-      <input id="player-name" placeholder="اكتب اسمك 😏" class="code-input" />
 
-      <button id="join-game" class="play-btn secondary"> ادخل اللعبه </button>
+      <input
+        id="player-name"
+        placeholder="اكتب اسمك يا بطل 🏆"
+        class="code-input"
+      />
+
+      <button id="join-game" class="play-btn secondary">
+        ادخل الغرفة 🎮
+      </button>
     </div>
 
-    <p class="game-desc">🔥 لعبة أسئلة متنوعة… كل جولة بتخليك تضحك أكتر 😏</p>
-  </section> -->
+    <p class="game-desc">
+      🎮 تحدّى صحابك في أسئلة متنوعة… مين فيكم معلوماته أقوى؟ 😂🔥 اعمل غرفة،
+      ابعت الكود أو رابط الدعوة، وابدأوا المنافسة!
+    </p>
+  </section>
+
   <!-- 🧠 الفئات (لوحدها بقى 👇) -->
   <!-- <section class="categories-section">
     <h2>🧠 من الكورة للأفلام للمعلومات… اختار وورّي صحابك مستواك 😏🔥</h2>
@@ -180,15 +218,13 @@ const homeButtons = [
     <h2>📰 أحدث المقالات</h2>
 
     <div class="articles-grid">
-      {
-        latestArticles.map((article) => (
-          <a href={`/articles/${article.slug}`} class="article-card tilt-card">
-            <img src={article.image} alt={article.title} />
-            <h3>{article.title}</h3>
-            <p>{article.description}</p>
-          </a>
-        ))
-      }
+      {latestArticles.map((article) => (
+        <a href={`/articles/${article.slug}`} class="article-card tilt-card">
+          <img src={article.image} alt={article.title} />
+          <h3>{article.title}</h3>
+          <p>{article.description}</p>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -197,7 +233,7 @@ const homeButtons = [
     <div class="stats-heading">
       <span class="stats-eyebrow">📈 LOLME COMMUNITY</span>
       <h2>LOLME بالأرقام</h2>
-      <p>مجتمع ترفيهي بيكبر كل يوم.. ودي أرقام زيارات موقعنا  آخر 30 يومًا.</p>
+      <p>مجتمع ترفيهي بيكبر كل يوم.. ودي أرقام زيارات موقعنا آخر 30 يومًا.</p>
     </div>
 
     <div class="stats-main-grid">
@@ -307,7 +343,7 @@ const homeButtons = [
   <!-- scripts -->
   <script type="module" src="/js/install-btn.js"></script>
   <script src="/js/tilt-cards.js" defer></script>
-  <!-- <script type="module" src="/js/codes.js"></script> -->
+  <script type="module" src="/js/codes.js"></script>
   <!-- <script type="module" src="/js/home-categories.js"></script> -->
   <!-- <script type="module" src="/js/home-seo-games.js"></script> -->
   <script type="module">

@@ -21,6 +21,7 @@ const makeAbsolute = (url: string = ""): string =>
   url.startsWith("http") ? url : `https://lolme.cc${url}`;
 
 const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
+const isGamePage = Astro.url.pathname.startsWith("/room/");
 ---
 
 <html lang="ar" dir="rtl">
@@ -153,6 +154,25 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
   <script type="module" src="/js/auth-nav.js"></script>
 
   <!-- 📊 LOLME Live Stats Ticker -->
+  <!-- <a
+    href="/#site-stats"
+    class="site-stats-ticker"
+    dir="rtl"
+    aria-label="إحصائيات LOLME، اضغط لمعرفة فرص الإعلان"
+    title="اضغط لمعرفة فرص الإعلان على LOLME"
+  >
+    <div class="ticker-label">
+      📊 LOLME بالأرقام
+      <span> | أعلن معنا</span>
+    </div>
+
+    <div class="ticker-window">
+      <div class="ticker-track" id="site-stats-track">
+        <span class="ticker-item">جاري تحميل إحصائيات LOLME...</span>
+      </div>
+    </div>
+  </a> -->
+{!isGamePage && (
   <a
     href="/#site-stats"
     class="site-stats-ticker"
@@ -171,7 +191,7 @@ const finalOg = makeAbsolute(ogImage || img || "/images/default-og.webp");
       </div>
     </div>
   </a>
-
+)}
   <body>
     <main>
       <!-- الهيدر الثابت -->
