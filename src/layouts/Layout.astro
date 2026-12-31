@@ -172,26 +172,26 @@ const isGamePage = Astro.url.pathname.startsWith("/room/");
       </div>
     </div>
   </a> -->
-{!isGamePage && (
-  <a
-    href="/#site-stats"
-    class="site-stats-ticker"
-    dir="rtl"
-    aria-label="إحصائيات LOLME، اضغط لمعرفة فرص الإعلان"
-    title="اضغط لمعرفة فرص الإعلان على LOLME"
-  >
-    <div class="ticker-label">
-      📊 LOLME بالأرقام
-      <span> | أعلن معنا</span>
-    </div>
-
-    <div class="ticker-window">
-      <div class="ticker-track" id="site-stats-track">
-        <span class="ticker-item">جاري تحميل إحصائيات LOLME...</span>
+  {!isGamePage && (
+    <a
+      href="/#site-stats"
+      class="site-stats-ticker"
+      dir="rtl"
+      aria-label="إحصائيات LOLME، اضغط لمعرفة فرص الإعلان"
+      title="اضغط لمعرفة فرص الإعلان على LOLME"
+    >
+      <div class="ticker-label">
+        📊 LOLME بالأرقام
+        <span> | أعلن معنا</span>
       </div>
-    </div>
-  </a>
-)}
+
+      <div class="ticker-window">
+        <div class="ticker-track" id="site-stats-track">
+          <span class="ticker-item">جاري تحميل إحصائيات LOLME...</span>
+        </div>
+      </div>
+    </a>
+  )}
   <body>
     <main>
       <!-- الهيدر الثابت -->
@@ -201,7 +201,7 @@ const isGamePage = Astro.url.pathname.startsWith("/room/");
 
         <nav class="header-nav">
           <a id="nav-home" href="/">
-            🏠 الرئيسية
+            الرئيسية
           </a>
 
           <span class="divider">|</span>
@@ -209,9 +209,10 @@ const isGamePage = Astro.url.pathname.startsWith("/room/");
           <div class="nav-dropdown">
             <details>
               <summary>
-                😂 النكت <span class="dropdown-arrow">▾</span>
+                النكت <span class="dropdown-arrow">▾</span>
               </summary>
 
+              <span class="divider">|</span>
               <div class="nav-dropdown-menu">
                 <a href="/jokes">😂 نكت LOLME</a>
                 <a href="/community-jokes">🤣 نكت المجتمع</a>
@@ -221,13 +222,18 @@ const isGamePage = Astro.url.pathname.startsWith("/room/");
 
           <span class="divider">|</span>
 
+          <a href="/funny-riddles">ألغاز مضحكة</a>
+
+          <span class="divider">|</span>
+
           <a id="account-nav-link" href="/login">
-            👤 دخول
+            {" "}
+            دخول{" "}
           </a>
         </nav>
 
         <!-- اليسار: اللوجو -->
-        <div class="header-left" style="display:flex; align-items:center;">
+        <!-- <div class="header-left" style="display:flex; align-items:center;">
           <img
             src="/favicon.webp"
             alt="LOLME"
@@ -235,7 +241,7 @@ const isGamePage = Astro.url.pathname.startsWith("/room/");
             height="40"
             class="logo"
           />
-        </div>
+        </div> -->
       </header>
 
       <!-- العنوان الرئيسي -->
@@ -462,69 +468,83 @@ const isGamePage = Astro.url.pathname.startsWith("/room/");
       font-size: 12px;
       margin-right: 2px;
     }
+/* القائمة المنسدلة */
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 135px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
 
-    /* القائمة المنسدلة */
-    .nav-dropdown-menu {
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      min-width: 175px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 8px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      z-index: 9999;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
 
-      /* الحالة الافتراضية: مغلقة */
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 
-      /* حركة ناعمة */
-      transform: translateY(-10px) scale(0.96);
-      transform-origin: top right;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
 
-      transition:
-        opacity 0.22s ease,
-        transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-        visibility 0s linear 0.28s;
-    }
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s linear 0.2s;
+}
 
-    /* عند فتح القائمة */
-    .nav-dropdown details[open] .nav-dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
+/* عند فتح القائمة */
+.nav-dropdown details[open] .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
 
-      transition:
-        opacity 0.22s ease,
-        transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-        visibility 0s;
-    }
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s;
+}
 
-    /* روابط القائمة */
-    .nav-dropdown-menu a {
-      display: block;
-      padding: 10px 12px;
-      border-radius: 7px;
-      white-space: nowrap;
-      text-decoration: none;
-      color: #009dff;
+/* روابط القائمة */
+.nav-dropdown-menu a {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #009dff;
+  font-size: 0.88rem;
 
-      transition:
-        background 0.2s ease,
-        transform 0.2s ease;
-    }
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
 
-    /* تأثير المرور على الروابط */
-    .nav-dropdown-menu a:hover {
-      background: rgba(0, 170, 255, 0.13);
-      transform: translateX(-3px);
-    }
+/* المرور على الروابط */
+.nav-dropdown-menu a:hover {
+  background: rgba(0, 170, 255, 0.13);
+  transform: translateX(-2px);
+}
+
+/* منع إطار التركيز الافتراضي حول عنوان القائمة */
+.nav-dropdown summary {
+  outline: none;
+  border: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* إظهار تركيز هادئ عند التنقل بالكيبورد */
+.nav-dropdown summary:focus-visible {
+  outline: 2px solid var(--header-link);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
   </style>
 </html>

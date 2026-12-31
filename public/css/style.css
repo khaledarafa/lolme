@@ -109,14 +109,6 @@ textarea {
   background: var(--btn-primary);
 }
 
-.header-nav a {
-  color: var(--header-link);
-}
-
-.header-nav a:hover {
-  color: var(--header-link-hover);
-}
-
 .roast-controls input,
 .roast-controls select {
   background: var(--card);
@@ -126,7 +118,7 @@ textarea {
 
 /* ======== Header ======== */
 h1 {
-  font-size: 2rem;
+  font-size: 1rem;
   text-align: center;
   font-weight: 700;
   margin: 0.2rem 0;
@@ -158,6 +150,75 @@ h1 {
   color: #888;
 }
 
+.header-nav a {
+  color: var(--header-link);
+}
+
+.header-nav a:hover {
+  color: var(--header-link-hover);
+}
+/* ======== Header Navigation Fix ======== */
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.header-nav a,
+.header-nav summary {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-nav .nav-dropdown {
+  flex-shrink: 0;
+}
+
+.header-nav details summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.header-nav details summary::-webkit-details-marker {
+  display: none;
+}
+
+.header-nav .divider {
+  flex-shrink: 0;
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+  .header-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 2px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .header-nav a,
+  .header-nav summary {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+.header-nav .divider {
+  display: inline;
+  color: #64748b;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+}
+}
 /* عشان محتوى الصفحة مايخشش على الهيدر */
 /* body main {
   padding-top: 60px;
@@ -7159,3 +7220,78 @@ textarea.hint::placeholder {
     background: #15803d;
 } */
 
+
+/* الإيموجي المتحركة */
+.reaction-emoji {
+  display: inline-block;
+  position: relative;
+  top: 10px;
+  font-size: 42px;
+  line-height: 1.4;
+  transform-origin: center;
+  animation: funny-reaction 1.8s ease-in-out 2;
+}
+
+.feedback-correct .reaction-emoji {
+  animation-name: happy-reaction;
+}
+
+.feedback-wrong .reaction-emoji {
+  animation-name: funny-reaction;
+}
+
+@keyframes happy-reaction {
+  0% {
+    transform: scale(0.3) rotate(-30deg);
+  }
+  25% {
+    transform: scale(1.5) rotate(20deg);
+  }
+  45% {
+    transform: scale(0.85) rotate(-15deg);
+  }
+  65% {
+    transform: scale(1.3) rotate(15deg);
+  }
+  85% {
+    transform: scale(0.95) rotate(-5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes funny-reaction {
+  0%, 100% {
+    transform: rotate(0) scale(1);
+  }
+  15% {
+    transform: rotate(-25deg) scale(1.3);
+  }
+  30% {
+    transform: rotate(25deg) scale(1.3);
+  }
+  45% {
+    transform: rotate(-20deg) scale(1.15);
+  }
+  60% {
+    transform: rotate(20deg) scale(1.15);
+  }
+  80% {
+    transform: rotate(-10deg) scale(1.1);
+  }
+}
+
+/* حركة النتيجة النهائية */
+.result-animate {
+  animation: happy-reaction 1.8s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reaction-emoji,
+  .feedback-correct,
+  .feedback-wrong,
+  .result-animate {
+    animation: none;
+  }
+}

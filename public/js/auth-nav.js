@@ -10,10 +10,10 @@ if (link) {
   onAuthStateChanged(auth, (user) => {
     if (user) {
       link.href = "/account";
-      link.textContent = "👤 حسابي";
+      link.textContent = "حسابي";
     } else {
       link.href = "/login";
-      link.textContent = "👤 دخول";
+      link.textContent = "دخول";
     }
   });
 }
