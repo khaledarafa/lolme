@@ -1,100 +1,216 @@
+
 ---
 // src/components/Footer.astro
 ---
 
 <footer class="site-footer">
-  <!-- <div class="footer-content">
-    <form id="feedback-form" action="https://formspree.io/f/xjkawjzw" method="POST" >
-      <label for="feedback">شاركنا رأيك أو اقتراحك:</label>
-      <textarea name="message" id="feedback" placeholder="اكتب رسالتك هنا..." required></textarea>
-      <button type="submit">إرسال</button>
-    </form>
-  </div> -->
+
   <div class="footer-content">
-  <form id="feedback-form">
-    <label for="feedback">شاركنا رأيك أو اقتراحك:</label>
+    <form id="feedback-form">
+      <label for="feedback">شاركنا رأيك أو اقتراحك:</label>
 
-    <textarea
-      name="message"
-      id="feedback"
-      placeholder="اكتب رسالتك هنا..."
-      maxlength="2000"
-      required
-    ></textarea>
+      <textarea
+        name="message"
+        id="feedback"
+        placeholder="اكتب رسالتك هنا..."
+        maxlength="2000"
+        required
+      ></textarea>
 
-    <button type="submit" id="feedback-submit">إرسال</button>
+      <button type="submit" id="feedback-submit">إرسال</button>
+      <p id="feedback-result" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 
-    <p id="feedback-result" role="status" aria-live="polite"></p>
-  </form>
-</div>
+  <script type="module" src="/js/feedback.js"></script>
 
-<script type="module" src="/js/feedback.js"></script>
   <div class="footer-ads">
     <p>📢 حابب تعلن على LOLME؟</p>
-    <a 
+    <a
       href="https://wa.me/201002008305"
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       class="ads-whatsapp"
     >
       كلّمنا على واتساب
     </a>
   </div>
-  
-  <p>
+
+  <p class="footer-links">
     <a href="/">الرئيسية</a> |
     <a href="/privacy">سياسة الخصوصية</a> |
     <a href="/terms">الشروط والأحكام</a> |
     <a href="/about">عن الموقع</a>
   </p>
-  <p style="color: white;">&copy; {new Date().getFullYear()} LOLME. جميع الحقوق محفوظة.</p>
+
+  <div class="footer-share">
+    <p>😂 شارك LOLME مع أصحابك</p>
+
+    <div class="share-buttons">
+      <button type="button" id="share-whatsapp" class="share-whatsapp">
+  واتساب
+</button>
+      <a data-share="facebook" target="_blank" rel="noopener noreferrer" class="share-facebook">فيسبوك</a>
+      <a data-share="telegram" target="_blank" rel="noopener noreferrer" class="share-telegram">تليجرام</a>
+      <a data-share="x" target="_blank" rel="noopener noreferrer" class="share-x">X</a>
+      <button type="button" id="copy-site-link">نسخ الرابط 🔗</button>
+    </div>
+
+    <p id="share-feedback" role="status" aria-live="polite"></p>
+  </div>
+
+  <p style="color: white;">
+    &copy; {new Date().getFullYear()} LOLME. جميع الحقوق محفوظة.
+  </p>
+
   <p style="color: white;">صنع بحب ❤️ بواسطة فريق LOLME</p>
+
+  <span id="admin-secret" aria-hidden="true"></span>
+
 </footer>
 
-  <span
-  id="admin-secret"
-  style="
-    position: fixed;
-    bottom: 20px;
-    left: 20px;
-    width: 45px;
-    height: 45px;
-    background: transparent;
-    border-radius: 10px;
-    z-index: 999999;
-  "
-></span>
-<script>
-  let taps = 0;
-  const secret = document.getElementById("admin-secret");
+<script is:inline>
+  // مشاركة الصفحة الحالية
+  const currentUrl = window.location.href;
+  const shareText = "شوف الصفحة دي من LOLME 😂";
 
-  secret.addEventListener("click", () => {
+  // مشاركة واتساب من قائمة مشاركة الهاتف
+document.getElementById("share-whatsapp")?.addEventListener("click", async () => {
+  const shareData = {
+    title: "LOLME",
+    text: shareText,
+    url: window.location.href
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        console.error("Share error:", error);
+      }
+    }
+  } else {
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(shareText + " " + window.location.href)}`,
+      "_blank"
+    );
+  }
+});
+
+  document.querySelectorAll("[data-share]").forEach((link) => {
+    const url = encodeURIComponent(currentUrl);
+    const text = encodeURIComponent(shareText);
+
+    const platforms = {
+      whatsapp: `https://wa.me/?text=${text}%20${url}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+      telegram: `https://t.me/share/url?url=${url}&text=${text}`,
+      x: `https://twitter.com/intent/tweet?url=${url}&text=${text}`
+    };
+
+    link.href = platforms[link.dataset.share];
+  });
+
+  // نسخ رابط الصفحة
+  document.getElementById("copy-site-link")?.addEventListener("click", async () => {
+    const feedback = document.getElementById("share-feedback");
+
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      feedback.textContent = "تم نسخ رابط الصفحة بنجاح ✅";
+    } catch {
+      feedback.textContent = "تعذر النسخ، انسخ الرابط يدويًا";
+    }
+  });
+
+  // الدخول إلى لوحة الإدارة
+  let taps = 0;
+  let resetTimer;
+
+  document.getElementById("admin-secret")?.addEventListener("click", () => {
     taps++;
-    console.log("click", taps);
+    clearTimeout(resetTimer);
 
     if (taps >= 6) {
       window.location.href = "/admin";
+      return;
     }
 
-    // خليها 3 ثواني بدل 0.8
-    setTimeout(() => {
+    resetTimer = setTimeout(() => {
       taps = 0;
     }, 3000);
   });
 </script>
-</footer>
 
 <style>
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: transparent;
+}
+
+.footer-share {
+  margin: 20px 0;
+}
+
+.footer-share > p:first-child {
+  color: white;
+  margin-bottom: 12px;
+}
+
+.share-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share-buttons a,
+.share-buttons button {
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.share-whatsapp { background: #25D366; }
+.share-facebook { background: #1877F2; }
+.share-telegram { background: #229ED9; }
+.share-x { background: #222; }
+#copy-site-link { background: #555; }
+
+#share-feedback {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+#admin-secret {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 45px;
+  height: 45px;
+  background: transparent;
+  border-radius: 10px;
+  z-index: 999999;
+  cursor: default;
+}
+
 .main-footer {
   text-align: center;
   padding: 2rem 1rem;
   background: transparent;
-  /* border-top: 1px solid var(--highlight-color); */
 }
+
 .main-footer h2 a {
   color: var(--highlight-color);
   text-decoration: none;
 }
+
 .footer-nav {
   margin: 1rem 0;
   display: flex;
@@ -102,24 +218,29 @@
   justify-content: center;
   gap: 1rem;
 }
+
 .footer-nav a {
   color: var(--main-color);
   text-decoration: none;
   font-weight: bold;
 }
+
 .footer-nav a:hover {
   color: var(--highlight-color);
 }
+
 .social {
   display: flex;
   justify-content: center;
   gap: 1rem;
   margin: 1rem 0;
 }
+
 .social img {
   width: 28px;
   transition: transform 0.2s ease;
 }
+
 .social img:hover {
   transform: scale(1.2);
 }

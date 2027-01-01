@@ -1,10 +1,12 @@
-
+<!-- src/components/PublicFeedback.astro -->
 <section class="public-feedback" aria-labelledby="public-feedback-title" dir="rtl" >
   <h2 id="public-feedback-title">💬 آراء واقتراحات الزوار</h2>
 
+  <div class="feedback-scroll-box">
   <div id="public-feedback-list" aria-live="polite">
     جاري تحميل التعليقات...
   </div>
+</div>
 </section>
 
 <style>
@@ -102,6 +104,32 @@
 
 .public-feedback-more[hidden] {
   display: none;
+}
+
+.feedback-scroll-box {
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px;
+  border: 1px solid #374151;
+  border-radius: 14px;
+  background: #111827;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #16a34a #1f2937;
+}
+
+.feedback-scroll-box::-webkit-scrollbar {
+  width: 7px;
+}
+
+.feedback-scroll-box::-webkit-scrollbar-thumb {
+  background: #16a34a;
+  border-radius: 10px;
+}
+
+.feedback-scroll-box::-webkit-scrollbar-track {
+  background: #1f2937;
 }
 </style>
 
