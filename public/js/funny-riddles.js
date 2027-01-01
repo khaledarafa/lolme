@@ -21,7 +21,92 @@ let current = 0;
 let score = 0;
 let answered = false;
 let finished = false;
+const winSound = new Audio("/sounds/winn.mp3");
+const loseSound = new Audio("/sounds/lose.mp3");
 
+winSound.volume = 0.6;
+loseSound.volume = 0.6;
+
+let soundEnabled = true;
+
+const soundToggle = document.getElementById("sound-toggle");
+
+soundToggle.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  soundToggle.textContent = soundEnabled
+    ? "🔊 كتم الصوت"
+    : "🔇 تشغيل الصوت";
+});
+
+function playAnswerSound(isCorrect) {
+  if (!soundEnabled) return;
+
+  const sound = isCorrect ? winSound : loseSound;
+  sound.currentTime = 0;
+  sound.play().catch(() => {});
+
+  if (!isCorrect) return;
+
+  // 💥 انفجار في النص
+  confetti({
+    particleCount: 100,
+    spread: 70,
+    origin: { y: 0.6 },
+  });
+
+  // 👉 من اليمين
+  confetti({
+    particleCount: 60,
+    angle: 120,
+    spread: 55,
+    origin: { x: 1 },
+  });
+
+  // 👈 من الشمال
+  confetti({
+    particleCount: 60,
+    angle: 60,
+    spread: 55,
+    origin: { x: 0 },
+  });
+
+  // 🎯 من فوق
+  confetti({
+    particleCount: 80,
+    spread: 100,
+    origin: { y: 0 },
+  });
+
+  // 🌸 ألوان وردية
+  confetti({
+    particleCount: 50,
+    spread: 80,
+    colors: ["#ff69b4", "#ffc0cb", "#ff1493"],
+  });
+
+  // رش مستمر لمدة ثانية ونصف
+  const end = Date.now() + 1500;
+
+  (function frame() {
+    confetti({
+      particleCount: 4,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 },
+    });
+
+    confetti({
+      particleCount: 4,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 },
+    });
+
+    if (Date.now() < end) {
+      requestAnimationFrame(frame);
+    }
+  })();
+}
 const happyEmojis = ["🥳", "🎉", "🤩", "🏆", "🚀", "😂"];
 const funnyEmojis = ["😂", "🙈", "🤪", "😅", "🤣", "🤦"];
 
@@ -278,7 +363,7 @@ cards.forEach(card => {
       const selected = Number(button.dataset.option);
       const answerIndex = Number(card.dataset.answer);
       const isCorrect = selected === answerIndex;
-
+      playAnswerSound(isCorrect);  
       const questionId = Number(card.dataset.question);
 
       // حفظ الإجابة
