@@ -2312,20 +2312,6 @@ h1 {
   pointer-events: auto;
 }
 
-/* تظهر */
-/* .category-dropdown:hover .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-  pointer-events: auto;
-} */
-/* .category-dropdown.open .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-  pointer-events: auto;
-} */
-
 .category-dropdown::after {
   content: "";
   position: absolute;
@@ -2497,12 +2483,13 @@ h1 {
 }
 
 .suggest-box button {
-  padding: 10px 15px;
+  padding: 2px 20px;
   border-radius: 10px;
   border: none;
   background: #22c55e;
   color: white;
   cursor: pointer;
+    font-size: 13px;
 }
 
 .suggestions-list {
@@ -2534,7 +2521,7 @@ h1 {
 
 .suggestions-wrapper {
   margin-top: 15px;
-  height: 100px;
+  height: 70px;
   /* 👈 انت تتحكم */
   overflow-y: auto;
   border: 1px solid #22c55e33;
@@ -2585,25 +2572,12 @@ h1 {
   color: white;
 }
 
-/* .new-msg {
-  animation: pop 0.4s ease;
-  border: 1px solid #22c55e;
-}
-
-@keyframes pop {
-  0% {
-    transform: scale(0.95);
-    background: #022c22;
-  }
-  100% {
-    transform: scale(1);
-  }
-} */
 .close-sheet {
   position: absolute;
   top: 10px;
   right: 10px;
   z-index: 10;
+  margin-bottom: 70px;
 }
 
 .group-content {
@@ -3069,7 +3043,7 @@ h1 {
   left: 0;
   right: 0;
 
-  height: 80%;
+  /* height: 80%; */
   background: transparent;
   border-radius: 20px 20px 0 0;
 
@@ -3178,6 +3152,73 @@ h1 {
   }
 }
 
+/* ========================== تعديلات على البورد ========================= */
+/* ضبط نافذة السؤال وحجمها */
+.sheet-content {
+  width: min(90%, 850px);
+  max-width: 850px;
+  box-sizing: border-box;
+}
+
+.question-box {
+  width: 100%;
+  max-width: 650px;
+  box-sizing: border-box;
+  margin: 20px auto;
+  padding: 24px 18px;
+}
+
+.question-box h2 {
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.question-img {
+  width: 60%;
+}
+
+/* ضبط الموبايل */
+@media (max-width: 768px) {
+  .sheet {
+    height: auto;
+    max-height: 75dvh;
+  }
+
+  .sheet-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    height: auto;
+    max-height: 75dvh;
+    overflow-y: auto;
+  }
+
+  .question-box {
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto;
+    padding: 18px 12px;
+    border-radius: 16px;
+  }
+
+  .question-box h2 {
+    font-size: 19px;
+    margin-bottom: 16px;
+  }
+
+  .question-img {
+    width: 85%;
+  }
+
+  .answers {
+    gap: 10px;
+  }
+
+  .answers button {
+    font-size: 15px;
+    padding: 12px 8px;
+  }
+}
 /* ===================================== board.astro ======================== */
 /* =====================================
    BOARD CONTROL BAR
@@ -3244,10 +3285,23 @@ h1 {
 
 .top-bar .center {
   display: grid;
-  grid-template-columns: minmax(130px, auto) minmax(130px, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: 8px;
   min-width: 0;
+}
+
+.top-bar .answered-list {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #123c2b;
+  border: 1px solid #166534;
+  color: #4ade80;
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 #answer-progress {
@@ -3333,7 +3387,49 @@ h1 {
 .close-room-wrapper {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* أزرار التحكم في الجولة */
+.close-room-wrapper button {
+  flex: 1;
+  min-width: 120px;
+  max-width: 180px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* قفل الغرفة */
+.top-bar .end-btn {
+  border: 1px solid #7f1d1d;
+  background: #351c27;
+  color: #fca5a5;
+}
+
+.top-bar .end-btn:hover {
+  background: #7f1d1d;
+  color: #fff;
+}
+
+/* جولة جديدة */
+.top-bar .reset-round-btn {
+  border: 1px solid #166534;
+  background: #123c2b;
+  color: #4ade80;
+}
+
+.top-bar .reset-round-btn:hover {
+  background: #166534;
+  color: #fff;
 }
 
 .top-bar .end-btn {
@@ -3454,11 +3550,12 @@ h1 {
 }
 
 .close-sheet {
+  position: static;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  margin: 30px;
+  margin-bottom: 70px;
 }
 
 .admin-correct {
@@ -3504,18 +3601,26 @@ h1 {
   font-family: inherit;
 }
 
+@media (max-width: 768px) {
+  .sheet-content {
+    padding-bottom: 60px !important;
+  }
+
+  .close-sheet {
+    margin-bottom: 20px;
+  }
+}
+
 /* ============================================player.astro============================== */
+
 .player-container {
   max-width: 1000px;
   margin: auto;
   padding: 30px 20px;
   text-align: center;
   background: var(--card);
-  /* background: linear-gradient(145deg, #020617, #020617); */
   border-radius: 25px;
-  /* box-shadow: 0 10px 31px -15px var(--shadow-color); */
   box-shadow: 0 1px 1px 0px var(--shadow-color);
-  /* box-shadow: 0 0 40px rgba(0, 0, 0, 0.6); */
 }
 
 .player-cat-card {
@@ -3561,7 +3666,6 @@ h1 {
   padding: 0 10px;
 }
 
-/* 📱 Responsive */
 @media (max-width: 768px) {
   .player-cat-card .overlay {
     font-size: 20px;
@@ -3577,11 +3681,9 @@ h1 {
   }
 }
 
-/* الإجابات */
 #answers {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  /* 👈 اتنين جنب بعض */
   gap: 15px;
 }
 
@@ -3590,7 +3692,6 @@ h1 {
   box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
 }
 
-/* التكست */
 #text-box input {
   width: 70%;
   padding: 12px;
@@ -3602,9 +3703,7 @@ h1 {
   padding: 12px 20px;
   margin-left: 10px;
   border-radius: 10px;
-  /* background: #22c55e; */
   border: none;
-  /* color: #000; */
   cursor: pointer;
 }
 
@@ -3613,18 +3712,6 @@ h1 {
   justify-content: center;
   margin: 10px;
 }
-
-/* .question-img {
-  width: 100%;
-  max-width: 400px;
-  border-radius: 20px;
-  object-fit: cover;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-}
-
-.question-img {
-  animation: fadeIn 0.5s ease;
-} */
 
 @keyframes fadeIn {
   from {
@@ -3648,25 +3735,17 @@ h1 {
   animation: fadeIn 0.3s ease;
 }
 
-/* الصح */
 .feedback-box.success {
   background: rgba(34, 197, 94, 0.15);
   color: #22c55e;
   border: 1px solid #22c55e;
 }
 
-/* الغلط */
 .feedback-box.error {
   background: rgba(239, 68, 68, 0.15);
   color: #ef4444;
   border: 1px solid #ef4444;
 }
-
-/* .correct-answer {
-  display: block;
-  margin-top: 10px;
-  color: #22c55e;
-} */
 
 .role-select {
   text-align: center;
@@ -3701,23 +3780,171 @@ h1 {
   font-weight: bold;
   font-size: 14px;
   color: #fff;
-
   backdrop-filter: blur(10px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-
   transition: all 0.3s ease;
 }
 
-/* 🧠 وضع الإدارة */
 .admin-status.admin-mode {
   background: linear-gradient(135deg, #7c3aed, #4c1d95);
   box-shadow: 0 0 15px rgba(124, 58, 237, 0.6);
 }
 
-/* 🎮 وضع اللعب */
 .admin-status.play-mode {
   background: linear-gradient(135deg, #16a34a, #14532d);
   box-shadow: 0 0 15px rgba(22, 163, 74, 0.6);
+}
+
+/*================================= شريط اللاعب ===========================*/
+/* شريط اللاعب */
+.player-status-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  direction: rtl;
+  width: 100%;
+  box-sizing: border-box;
+
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  margin: 0 auto 12px;
+
+  background: #111827;
+  border-bottom: 1px solid #293548;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* كود الغرفة والمشاركة */
+.player-status-bar .left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.player-status-bar .left span {
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.player-status-bar .share-room-btn {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 8px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.player-status-bar .share-room-btn:hover {
+  background: #16a34a;
+  transform: translateY(-1px);
+}
+
+/* مؤشرات اللاعبين الأربعة */
+.player-status-bar .center {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
+.player-status-bar .players-count,
+.player-status-bar #answer-progress,
+.player-status-bar .answered-list,
+.player-status-bar .not-answered {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 5px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.player-status-bar .players-count {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #fff;
+}
+
+.player-status-bar .answered-list {
+  background: #123c2b;
+  border: 1px solid #166534;
+  color: #4ade80;
+}
+
+.player-status-bar .not-answered {
+  background: #422323;
+  border: 1px solid #7f1d1d;
+  color: #fca5a5;
+}
+
+/* إخفاء أزرار الهوست */
+.player-status-bar .close-room-wrapper,
+.player-status-bar .end-btn,
+.player-status-bar .right {
+  display: none !important;
+}
+
+/* الموبايل */
+@media (max-width: 700px) {
+  .player-status-bar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .player-status-bar .left {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .player-status-bar .left span,
+  .player-status-bar .share-room-btn {
+    flex: 1 1 50%;
+    width: 50%;
+    min-width: 0;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .player-status-bar .left span {
+    font-size: 14px;
+  }
+
+  .player-status-bar .share-room-btn {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+
+  .player-status-bar .center {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .player-status-bar .left span {
+    font-size: 12px;
+  }
+
+  .player-status-bar .share-room-btn {
+    font-size: 11px;
+  }
 }
 
 /* =====================================setup.astro===================== */
@@ -4888,44 +5115,6 @@ textarea.hint::placeholder {
     aspect-ratio: unset;
   }
 }
-/* #rotate-screen {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #000;
-  color: #fff;
-  font-size: 22px;
-  text-align: center;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-.game-wrapper {
-  width: 100%;
-  max-width: 1000px;
-  margin: auto;
-  aspect-ratio: 3 / 2;
-  border-radius: 16px;
-  overflow: hidden;
-}
-.game-wrapper iframe {
-  width: 100%;
-  height: 80vh;
-  border: none;
-}
-
-@media (orientation: portrait) {
-  #rotate-screen {
-    display: flex;
-  }
-
-  .game-wrapper {
-    display: none;
-  }
-} */
 
 .device-note {
   max-width: 800px;

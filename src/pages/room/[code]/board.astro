@@ -5,36 +5,37 @@ import Layout from "../../../layouts/Layout.astro";
 ---
 
 <Layout>
-
-<div class="top-bar">
-
+  <div class="top-bar">
     <div class="left">
-        <span>🎮 كود الغرفة: {code}</span>
+      <span>🎮 كود الغرفة: {code}</span>
 
-        <button id="share-room" class="share-room-btn">
-            📲 ابعت كود الغرفة
-        </button>
+      <button id="share-room" class="share-room-btn">
+        📲 ابعت كود الغرفة
+      </button>
     </div>
 
     <div class="center">
-        <div id="not-answered-list" class="not-answered"></div>
-        <div id="answer-progress" class="answer-progress"></div>
-    </div>
-
-    <div class="right">
-        <button id="show-results" style="display:none;">
-            📊 عرض النتائج
-        </button>
+      <div id="not-answered-list" class="not-answered"></div>
+      <div id="answer-progress" class="answer-progress"></div>
+      <div id="answered-list" class="answered-list"></div>
     </div>
 
     <div class="close-room-wrapper">
-        <button id="end-game" class="end-btn">
-            ❌ بعد الانتهاء من اللعب اقفل الروم
-        </button>
+      <button id="reset-round" class="reset-round-btn">
+        🔄 جولة جديدة
+      </button>
+
+      <button id="end-game" class="end-btn">
+        ❌ اقفل الروم
+      </button>
     </div>
 
-</div>
-
+    <div class="right">
+      <button id="show-results" style="display:none;">
+        📊 عرض النتائج
+      </button>
+    </div>
+  </div>
 
   <div id="players-section" data-code={code}></div>
 
@@ -305,15 +306,19 @@ import Layout from "../../../layouts/Layout.astro";
 
     let totalPlayers = Object.keys(data.players || {}).length;
     let answeredPlayers = 0;
+    let answeredNames = [];
     let notAnsweredNames = [];
 
     progressBox.classList.remove("green", "red", "waiting");
 
-    if (!currentQ) {
-      // ⚪ مفيش سؤال
-      progressBox.innerText = "🎯 اختار سؤال الأول";
-      progressBox.classList.add("waiting");
-      notAnsweredBox.innerText = "";
+if (!currentQ) {
+  // ⚪ مفيش سؤال
+  progressBox.innerText = "🎯 اختار سؤال الأول";
+  progressBox.classList.add("waiting");
+
+  notAnsweredBox.innerText =
+    `👥 عدد اللاعبين: ${totalPlayers} | ⏳ مستني مين يلعب؟`;
+
     } else {
       const key = `${currentQ.categoryIndex}_${currentQ.questionIndex}`;
       const answersForQ = data.answers?.[key] || {};
@@ -323,7 +328,9 @@ import Layout from "../../../layouts/Layout.astro";
 
       // 👇 نجيب اللي ما جاوبوش
       Object.entries(data.players || {}).forEach(([id, player]) => {
-        if (!answeredIds.includes(id)) {
+        if (answeredIds.includes(id)) {
+          answeredNames.push(player.name);
+        } else {
           notAnsweredNames.push(player.name);
         }
       });
@@ -342,6 +349,12 @@ import Layout from "../../../layouts/Layout.astro";
       notAnsweredBox.innerText = notAnsweredNames.length
         ? `⏳ مستني: ${notAnsweredNames.join(" - ")}`
         : "";
+
+      const answeredBox = document.getElementById("answered-list");
+
+      answeredBox.innerText = answeredNames.length
+        ? `✅ جاوبوا: ${answeredNames.join(" - ")}`
+        : "✅ لسه محدش جاوب";
     }
     const messages = data.suggestions || [];
     const list = document.getElementById("suggestions-list");
@@ -836,6 +849,57 @@ import Layout from "../../../layouts/Layout.astro";
     });
     window.location.href = "/";
   });
+
+  // 🔄 بدء جولة جديدة مع الاحتفاظ باللاعبين
+  document
+    .getElementById("reset-round")
+    ?.addEventListener("click", async () => {
+      if (
+        !confirm(
+          "نبدأ جولة جديدة؟ هتتمسح إجابات الجولة الحالية والأسئلة القديمة، واللاعبين هيفضلوا موجودين.",
+        )
+      ) {
+        return;
+      }
+
+      const resetBtn = document.getElementById("reset-round");
+      resetBtn.disabled = true;
+      resetBtn.innerText = "⏳ جاري التصفير...";
+
+      try {
+        const snap = await getDoc(roomRef);
+
+        if (!snap.exists()) {
+          throw new Error("الغرفة مش موجودة");
+        }
+
+        const data = snap.data();
+        const currentPlayerId = localStorage.getItem("player_" + roomCode);
+
+        if (currentPlayerId !== data.hostId) {
+          throw new Error("إعادة الجولة متاحة لمنشئ الغرفة فقط");
+        }
+
+        await updateDoc(roomRef, {
+          gamePlan: [],
+          currentQuestion: null,
+          currentCategoryIndex: 0,
+          currentQuestionIndex: 0,
+          answers: {},
+          answeredQuestions: {},
+          hints: {},
+          showResults: false,
+          status: "setup",
+        });
+
+        window.location.href = `/room/${roomCode}/setup`;
+      } catch (error) {
+        console.error("Reset round error:", error);
+        alert("حصلت مشكلة أثناء إعادة الجولة: " + error.message);
+        resetBtn.disabled = false;
+        resetBtn.innerText = "🔄 جولة جديدة";
+      }
+    });
 
   document.getElementById("close-image").onclick = () => {
     document.getElementById("image-modal").classList.add("hidden");

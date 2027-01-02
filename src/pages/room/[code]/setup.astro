@@ -240,6 +240,12 @@ import Layout from "../../../layouts/Layout.astro";
         document.getElementById("categories-grid").style.display = "block";
         document.getElementById("start-round").style.display = "none";
 
+// الانتقال تلقائيًا لاختيار عدد الأسئلة
+document.querySelector(".questions-count-wrapper").scrollIntoView({
+  behavior: "smooth",
+  block: "start"
+});
+
         // تحميل الفئات مباشرة
         loadCategories();
       });
@@ -430,18 +436,23 @@ startRoundBtn.addEventListener("click", async () => {
       throw new Error("مفيش أسئلة متاحة في الفئات المختارة");
     }
 
-    await setDoc(
-      roomRef,
-      {
-        gamePlan,
-        currentCategoryIndex: 0,
-        currentQuestionIndex: 0,
-        status: "playing",
-        adminMode: selectedRole,
-        hostId: localStorage.getItem("player_" + roomCode),
-      },
-      { merge: true }
-    );
+await setDoc(
+  roomRef,
+  {
+    gamePlan,
+    currentCategoryIndex: 0,
+    currentQuestionIndex: 0,
+    currentQuestion: null,
+    answers: {},
+    answeredQuestions: {},
+    hints: {},
+    showResults: false,
+    status: "playing",
+    adminMode: selectedRole,
+    hostId: localStorage.getItem("player_" + roomCode),
+  },
+  { merge: true }
+);
 
     if (!localStorage.getItem("counted_room")) {
       const today = new Date().toISOString().slice(0, 10);

@@ -5,21 +5,30 @@ import Layout from "../../../layouts/Layout.astro";
 ---
 
 <Layout>
-  <div class="top-bar" style="display: none !important;">
-    <div class="left">
-      <span>🎮 كود الغرفة: {code}</span>
-      <button id="end-game" class="end-btn">❌ اقفل الروم</button>
-    </div>
+  <div class="top-bar player-status-bar">
 
-    <div class="center">
-      <div id="answer-progress" class="answer-progress"></div>
-      <div id="not-answered-list" class="not-answered"></div>
-    </div>
+  <div class="left">
+    <span>🎮 كود الغرفة: {code}</span>
 
-    <div class="right">
-      <button id="show-results" style="display:none;">📊 عرض النتائج</button>
-    </div>
+    <button id="share-room" class="share-room-btn">
+      📲 ابعت كود الغرفة
+    </button>
   </div>
+
+  <div class="center">
+    <div id="players-count" class="players-count"></div>
+    <div id="answer-progress" class="answer-progress"></div>
+    <div id="answered-list" class="answered-list"></div>
+    <div id="not-answered-list" class="not-answered"></div>
+  </div>
+
+  <div class="right">
+    <button id="show-results" style="display:none;">
+      📊 عرض النتائج
+    </button>
+  </div>
+
+</div>
 
   <div id="players-section" data-code={code}></div>
 
@@ -32,7 +41,6 @@ import Layout from "../../../layouts/Layout.astro";
         <div id="suggestions-list" class="suggestions-list"></div>
     </div> -->
 
-  <div class="board" id="board"></div>
 
   <div class="chat-divider">
     <span>💬 الدردشة</span>
@@ -46,6 +54,7 @@ import Layout from "../../../layouts/Layout.astro";
   <div class="suggestions-wrapper">
     <div id="chat-list" class="suggestions-list"></div>
   </div>
+  <div class="board" id="board"></div>
 
   <div id="question-sheet" class="sheet hidden">
     <div class="sheet-content" id="sheet-content"></div>
@@ -57,41 +66,44 @@ import Layout from "../../../layouts/Layout.astro";
   </div>
 </Layout>
 
-<script
-  src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"
-></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script type="module">
-  import {
-    db,
-    doc,
-    onSnapshot,
-    updateDoc,
-    getDoc,
-    deleteDoc,
-    getDocs,
-    collection,
-  } from "/js/firebase.js";
+  import { db, doc, onSnapshot, updateDoc, getDoc, deleteDoc, getDocs, collection, } from "/js/firebase.js";
 
   const roomCode =
     document.querySelector(".board").dataset?.code ||
     window.location.pathname.split("/")[2];
 
   const roomRef = doc(db, "rooms", roomCode);
+  // 📲 مشاركة الغرفة
+document.getElementById("share-room")?.addEventListener("click", () => {
+  const inviteLink = `https://lolme.cc/?room=${roomCode}`;
+
+  const message =
+    `🎮 يلا نلعب مع بعض على LOLME!\n\n` +
+    `كود الغرفة: ${roomCode}\n\n` +
+    `ادخل من هنا واكتب اسمك وانضم لينا:\n${inviteLink}`;
+
+  window.open(
+    `https://wa.me/?text=${encodeURIComponent(message)}`,
+    "_blank"
+  );
+});
   const winSound = new Audio("/sounds/winn.mp3");
   const loseSound = new Audio("/sounds/lose.mp3");
   let lastQuestionKey = null;
   let categoriesMap = {};
-function normalize(text) {
+  function normalize(text) {
     return text
-        .toLowerCase()
-        .trim()
-        .replace(/[\u064B-\u065F]/g, "")
-        .replace(/أ|إ|آ/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .replace(/ؤ/g, "و")
-        .replace(/ئ/g, "ي");
-}
+      .toLowerCase()
+      .trim()
+      .replace(/[\u064B-\u065F]/g, "")
+      .replace(/أ|إ|آ/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/ؤ/g, "و")
+      .replace(/ئ/g, "ي");
+  }
 
   function levenshtein(a, b) {
     const matrix = [];
@@ -107,7 +119,7 @@ function normalize(text) {
           matrix[i][j] = Math.min(
             matrix[i - 1][j - 1] + 1,
             matrix[i][j - 1] + 1,
-            matrix[i - 1][j] + 1
+            matrix[i - 1][j] + 1,
           );
         }
       }
@@ -325,47 +337,57 @@ function normalize(text) {
     }
     const progressBox = document.getElementById("answer-progress");
     const notAnsweredBox = document.getElementById("not-answered-list");
+    const playersCountBox = document.getElementById("players-count");
+    const answeredBox = document.getElementById("answered-list");
+let totalPlayers = Object.keys(data.players || {}).length;
+let answeredPlayers = 0;
+let answeredNames = [];
+let notAnsweredNames = [];
 
-    let totalPlayers = Object.keys(data.players || {}).length;
-    let answeredPlayers = 0;
-    let notAnsweredNames = [];
+playersCountBox.innerText = `👥 عدد اللاعبين: ${totalPlayers}`;
 
-    progressBox.classList.remove("green", "red", "waiting");
+progressBox.classList.remove("green", "red", "waiting");
 
-    if (!currentQ) {
-      // ⚪ مفيش سؤال
-      progressBox.innerText = "🎯 اختار سؤال الأول";
-      progressBox.classList.add("waiting");
-      notAnsweredBox.innerText = "";
+if (!currentQ) {
+  progressBox.innerText = "🎯 اختار سؤال الأول";
+  progressBox.classList.add("waiting");
+
+  answeredBox.innerText = "✅ لم يبدأ أحد بالإجابة";
+  notAnsweredBox.innerText = "";
+} else {
+  const key = `${currentQ.categoryIndex}_${currentQ.questionIndex}`;
+  const answersForQ = data.answers?.[key] || {};
+  const answeredIds = Object.keys(answersForQ);
+
+  answeredPlayers = answeredIds.length;
+
+  Object.entries(data.players || {}).forEach(([id, player]) => {
+    if (answeredIds.includes(id)) {
+      answeredNames.push(player.name);
     } else {
-      const key = `${currentQ.categoryIndex}_${currentQ.questionIndex}`;
-      const answersForQ = data.answers?.[key] || {};
-
-      const answeredIds = Object.keys(answersForQ);
-      answeredPlayers = answeredIds.length;
-
-      // 👇 نجيب اللي ما جاوبوش
-      Object.entries(data.players || {}).forEach(([id, player]) => {
-        if (!answeredIds.includes(id)) {
-          notAnsweredNames.push(player.name);
-        }
-      });
-
-      if (answeredPlayers === totalPlayers && totalPlayers > 0) {
-        // 🟢 كله جاوب
-        progressBox.innerText = "🔥 كل اللعيبة جاوبت";
-        progressBox.classList.add("green");
-      } else {
-        // 🔴 في ناس لسه
-        progressBox.innerText = `⚠️ جاوب ${answeredPlayers} من ${totalPlayers}`;
-        progressBox.classList.add("red");
-      }
-
-      // 👇 أسماء اللي لسه
-      notAnsweredBox.innerText = notAnsweredNames.length
-        ? `⏳ مستني: ${notAnsweredNames.join(" - ")}`
-        : "";
+      notAnsweredNames.push(player.name);
     }
+  });
+
+  progressBox.innerText =
+    answeredPlayers === totalPlayers && totalPlayers > 0
+      ? "🔥 كل اللعيبة جاوبت"
+      : `⚠️ جاوب ${answeredPlayers} من ${totalPlayers}`;
+
+  progressBox.classList.add(
+    answeredPlayers === totalPlayers && totalPlayers > 0
+      ? "green"
+      : "red"
+  );
+
+  answeredBox.innerText = answeredNames.length
+    ? `✅ جاوبوا: ${answeredNames.join(" - ")}`
+    : "✅ لسه محدش جاوب";
+
+  notAnsweredBox.innerText = notAnsweredNames.length
+    ? `⏳ مستني: ${notAnsweredNames.join(" - ")}`
+    : "🎉 كل اللاعبين جاوبوا";
+}
     const messages = data.suggestions || [];
     const list = document.getElementById("chat-list");
 
@@ -510,7 +532,7 @@ function normalize(text) {
                     <button class="answer-btn" data-answer="${opt}">
                         ${opt}
                     </button>
-                `
+                `,
                   )
                   .join("")}
             </div>
