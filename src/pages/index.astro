@@ -132,22 +132,6 @@ const homeButtons = [
     <a href="/submit-joke">شارك نكتتك ←</a>
   </div>
 
-  <!-- 😂 محتوى ترفيهي -->
-  <section class="fun-section">
-    <h2>😂 جرب حاجة تضحكك</h2>
-
-    <div class="home-grid grid">
-      {homeButtons.map((btn, i) => (
-        <a href={btn.slug} class="home-card tilt-card">
-          <img src={btn.img} alt={btn.title} />
-          <div class="content">
-            <h3>{btn.title}</h3>
-          </div>
-        </a>
-      ))}
-    </div>
-  </section>
-
   <!-- 🎮 اللعب -->
   <section class="play-section">
     <h2>🎮 العب مع صحابك الآن</h2>
@@ -190,6 +174,23 @@ const homeButtons = [
       ابعت الكود أو رابط الدعوة، وابدأوا المنافسة!
     </p>
   </section>
+  
+  <!-- 😂 محتوى ترفيهي -->
+  <section class="fun-section">
+    <h2>😂 جرب حاجة تضحكك</h2>
+
+    <div class="home-grid grid">
+      {homeButtons.map((btn, i) => (
+        <a href={btn.slug} class="home-card tilt-card">
+          <img src={btn.img} alt={btn.title} />
+          <div class="content">
+            <h3>{btn.title}</h3>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
 
   <!-- 🧠 الفئات (لوحدها بقى 👇) -->
   <!-- <section class="categories-section">
